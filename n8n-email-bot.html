@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Filtro de Email com IA | Leonardo R.A.</title>
+  <meta name="description" content="Bot n8n que categoriza emails do Gmail com IA e envia relatórios e alertas para o Discord via Webhook">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#0a0a0f",
+            "surface-container": "#14141a",
+            "surface-container-low": "#101015",
+            "surface-container-high": "#1a1a24",
+            "surface-container-highest": "#222230",
+            "primary": "#FF6D5A", /* n8n color */
+            "primary-light": "#ff8c7a",
+            "primary-dark": "#e05242",
+            "secondary": "#5865F2", /* Discord blurple */
+            "accent": "#00E5FF", /* Embed cyan border */
+            "on-surface": "#ffffff",
+            "on-surface-variant": "#a1a1aa",
+            "discord-bg": "#2B2D31",
+            "discord-hover": "#313338"
+          },
+          fontFamily: {
+            "headline": ["Inter", "sans-serif"],
+            "body": ["Inter", "sans-serif"],
+            "label": ["Space Grotesk", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    * { scroll-behavior: smooth; }
+    body {
+      background-color: #0a0a0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
+
+    /* Background Effects */
+    .hero-bg {
+      background-image:
+        radial-gradient(ellipse at 10% 20%, rgba(255, 109, 90, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(88, 101, 242, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0a0f 0%, #14141a 100%);
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: rgba(20, 20, 26, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Glow Effects */
+    .glow-mix {
+      box-shadow: 0 0 60px rgba(255, 109, 90, 0.2);
+    }
+
+    .glow-border {
+      position: relative;
+    }
+
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 109, 90, 0.5), rgba(88, 101, 242, 0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.6;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .animate-fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Stagger Delays */
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+
+    /* Tech Badge */
+    .tech-badge {
+      background: rgba(255, 109, 90, 0.1);
+      border: 1px solid rgba(255, 109, 90, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .tech-badge:hover {
+      background: rgba(255, 109, 90, 0.2);
+      border-color: rgba(255, 109, 90, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* Feature Card */
+    .feature-card {
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 109, 90, 0.4);
+    }
+
+    /* Code Block */
+    .code-block {
+      background: linear-gradient(135deg, #1a1a24 0%, #14141a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Discord Colors & Embeds */
+    .discord-blurple { color: #5865F2; }
+    .discord-green { color: #57F287; }
+    .discord-yellow { color: #FEE75C; }
+    .discord-red { color: #ED4245; }
+    .discord-cyan { color: #00E5FF; }
+  </style>
+</head>
+
+<body class="font-body">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-2 text-on-surface-variant hover:text-white transition-colors">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span class="font-label text-sm">Voltar ao Portfólio</span>
+      </a>
+      <a href="https://github.com/TheRibeiro" target="_blank" class="text-on-surface-variant hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center pt-20 pb-16 relative overflow-hidden">
+      <!-- Floating Orbs -->
+      <div class="absolute top-1/4 right-10 w-72 h-72 bg-primary/20 rounded-full blur-[100px] animate-float"></div>
+      <div class="absolute bottom-1/4 left-10 w-64 h-64 bg-secondary/10 rounded-full blur-[80px] animate-float" style="animation-delay: -3s;"></div>
+
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left: Content -->
+          <div>
+            <!-- Badge -->
+            <div class="animate-fade-in-up stagger-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 mb-6">
+              <span class="material-symbols-outlined text-primary text-sm">smart_toy</span>
+              <span class="text-xs font-label uppercase tracking-widest text-primary-light">Automação n8n</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="animate-fade-in-up stagger-2 text-4xl md:text-5xl lg:text-6xl font-black font-headline tracking-tight mb-6">
+              <span class="text-white">Filtro de Emails</span><br>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">com IA</span>
+            </h1>
+
+            <!-- Description -->
+            <p class="animate-fade-in-up stagger-3 text-lg text-on-surface-variant leading-relaxed mb-8 max-w-lg">
+              Bot no <strong>n8n</strong> que monitora a caixa de entrada do Gmail. Ao chegar um email, uma Inteligência Artificial analisa o contexto, importância e remetente, enviando um resumo e ações diretas via <strong>Discord Webhook</strong>.
+            </p>
+
+            <!-- Key Features Quick List -->
+            <div class="animate-fade-in-up stagger-4 space-y-3 mb-10 text-sm">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary">psychology</span>
+                <span class="text-on-surface-variant">Classificação via IA (Crítico, Normal, Phishing, etc.)</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary">summarize</span>
+                <span class="text-on-surface-variant">Resumo diário consolidando estatísticas de recebimento</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary">ads_click</span>
+                <span class="text-on-surface-variant">Botões rápidos no Discord (Responder, Deletar, Abrir)</span>
+              </div>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="animate-fade-in-up stagger-5 flex flex-wrap gap-2">
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">n8n</span>
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">OpenAI / LLMs</span>
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">Gmail API</span>
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">Discord Webhooks</span>
+            </div>
+          </div>
+
+          <!-- Right: Visual (Discord UI Mockup in HTML) -->
+          <div class="animate-fade-in-up stagger-3 relative">
+            <div class="relative rounded-2xl overflow-hidden glow-border glow-mix p-6 lg:p-8 bg-surface-container">
+              
+              <!-- Discord App UI Mockup -->
+              <div class="w-full bg-[#313338] rounded-xl overflow-hidden shadow-2xl border border-white/5 font-['Inter']">
+                <!-- Discord Header -->
+                <div class="bg-[#2B2D31] px-4 py-3 flex items-center border-b border-[#1E1F22]">
+                  <span class="text-gray-400 font-bold ml-2"># alertas-email</span>
+                </div>
+                
+                <!-- Discord Messages Area -->
+                <div class="p-4 space-y-6">
+                  
+                  <!-- Message 1 (Daily Report) -->
+                  <div class="flex gap-4">
+                    <div class="w-10 h-10 rounded-full bg-[#5865F2] flex items-center justify-center flex-shrink-0">
+                      <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.36-.698.772-1.362 1.225-1.993a.076.076 0 0 0-.041-.107 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.12-.098.246-.198.373-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+                    </div>
+                    <div>
+                      <div class="flex items-baseline gap-2 mb-1">
+                        <span class="text-white font-medium hover:underline cursor-pointer">FiltroBot</span>
+                        <span class="bg-[#5865F2] text-white text-[10px] px-1 rounded font-bold">APP</span>
+                        <span class="text-xs text-gray-400">Ontem às 16:54</span>
+                      </div>
+                      
+                      <!-- Discord Embed -->
+                      <div class="bg-[#2B2D31] rounded max-w-sm border-l-4 border-accent p-3 mt-1 shadow-sm">
+                        <div class="text-white font-bold text-sm mb-2">📊 Relatório de Emails - 30/03/2026</div>
+                        <div class="grid grid-cols-3 gap-2 text-xs text-gray-300 mb-3">
+                           <div>
+                             <div class="font-bold">🚨 Críticos</div>
+                             <div>7</div>
+                           </div>
+                           <div>
+                             <div class="font-bold">📩 Importantes</div>
+                             <div>2</div>
+                           </div>
+                           <div>
+                             <div class="font-bold">📬 Normais</div>
+                             <div>0</div>
+                           </div>
+                           <div class="col-span-1 mt-1">
+                             <div class="font-bold text-yellow-400">⚠️ Phishing</div>
+                             <div>1</div>
+                           </div>
+                           <div class="col-span-2 mt-1">
+                             <div class="font-bold">🗑️ Lixo</div>
+                             <div>0</div>
+                           </div>
+                        </div>
+                        <div class="text-xs text-gray-300">
+                          <div class="font-bold text-white mb-0.5">📈 Total</div>
+                          <div><strong>10</strong> emails processados</div>
+                        </div>
+                        <div class="text-[10px] text-gray-400 mt-3 pt-2 border-t border-white/5">
+                          Email Filter Bot | Leonardo Ribeiro Portfolio
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Message 2 (Single Email Formatted) -->
+                  <div class="flex gap-4">
+                    <div class="w-10 h-10 rounded-full bg-[#5865F2] flex items-center justify-center flex-shrink-0">
+                      <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.36-.698.772-1.362 1.225-1.993a.076.076 0 0 0-.041-.107 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.12-.098.246-.198.373-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+                    </div>
+                    <div>
+                      <div class="flex items-baseline gap-2 mb-1">
+                        <span class="text-white font-medium hover:underline cursor-pointer">Filtro Email</span>
+                        <span class="bg-[#5865F2] text-white text-[10px] px-1 rounded font-bold">APP</span>
+                        <span class="text-xs text-gray-400">Hoje às 09:55</span>
+                      </div>
+                      
+                      <!-- Discord Embed -->
+                      <div class="bg-[#2B2D31] rounded max-w-[280px] sm:max-w-xs border-l-4 border-accent p-3 mt-1 shadow-sm">
+                        <div class="text-white font-bold text-sm mb-2">📬 Email Normal</div>
+                        <div class="space-y-2 text-xs text-gray-300">
+                           <div>
+                             <div class="font-bold text-white mb-0.5">👤 Remetente</div>
+                             <div>Pinterest <span class="text-[#00A8FC]">recommendations@discover.pinterest.com</span></div>
+                           </div>
+                           <div>
+                             <div class="font-bold text-white mb-0.5">📌 Assunto</div>
+                             <div>Starper, simplesmente icônico</div>
+                           </div>
+                           <div class="grid grid-cols-2 gap-2">
+                             <div>
+                               <div class="font-bold text-white mb-0.5">📊 Nível</div>
+                               <div>NORMAL</div>
+                             </div>
+                             <div>
+                               <div class="font-bold text-white mb-0.5">🕒 Hora</div>
+                               <div>30/03/2026, 09:55</div>
+                             </div>
+                           </div>
+                           <div>
+                             <div class="font-bold text-white mb-0.5">📝 Resumo</div>
+                             <div class="leading-snug">O email é uma recomendação de conteúdo do Pinterest. Todos os links apontam para domínios legítimos. Não há erros, pedidos de dados ou sinais de phishing.</div>
+                           </div>
+                           <div>
+                             <div class="font-bold text-white mb-0.5">🔗 Ações</div>
+                             <div class="text-[#00A8FC]">📧 Abrir no Gmail • 📝 Responder • 🗑️ Deletar</div>
+                           </div>
+                        </div>
+                        <div class="text-[10px] text-gray-400 mt-3 pt-2 border-t border-white/5">
+                          Email Filter Bot | Leonardo Ribeiro Portfolio 
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-24 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Fluxo n8n</p>
+          <h2 class="text-3xl md:text-4xl font-bold font-headline mb-4">Como a Automação Funciona</h2>
+          <p class="text-on-surface-variant max-w-2xl mx-auto">
+            Processo 100% automatizado, desde a chegada do email até o disparo inteligente no Discord
+          </p>
+        </div>
+
+        <!-- Flow Cards -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Step 1 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4">
+              <span class="text-2xl font-black text-primary">1</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Monitoramento</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              O n8n se conecta ao Gmail via API (OAuth2) e monitora novos emails recebidos na caixa de entrada continuamente.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4">
+              <span class="text-2xl font-black text-primary">2</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Filtragem e Limpeza</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Remoção de lixo, links maliciosos ou formatação excessiva para focar o payload do email no conteúdo mais relevante.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4">
+              <span class="text-2xl font-black text-primary">3</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">IA e LLM</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              A Inteligência Artificial lê o assunto e o corpo, cria um resumo coerente e julga a urgência baseando-se no contexto.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4">
+              <span class="text-2xl font-black text-primary">4</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Ação/Webhook</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Baseado na triagem (Normal, Phishing, Crítico), o bot dispara um webhook para o Discord com um Embed estruturado e tags de cor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Details Section -->
+    <section class="py-24 px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+          <div>
+            <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Desenvolvimento</p>
+            <h2 class="text-3xl font-bold font-headline mb-8">Capacidades & Tecnologias</h2>
+
+            <div class="space-y-6">
+              <!-- n8n -->
+              <div class="glass-card rounded-xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="material-symbols-outlined text-primary">timeline</span>
+                  <h3 class="font-bold">Workflow Automático (n8n)</h3>
+                </div>
+                <p class="text-sm text-on-surface-variant mb-4">
+                  O fluxo é desenhado com nós do n8n (Gmail Trigger -> OpenAI -> Switch/If -> Discord Webhook), garantindo manutenção simplificada e execuções escaláveis baseadas em eventos assíncronos.
+                </p>
+              </div>
+
+              <!-- AI -->
+              <div class="glass-card rounded-xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="material-symbols-outlined text-primary">smart_toy</span>
+                  <h3 class="font-bold">Prompt Engineering (LLM)</h3>
+                </div>
+                <p class="text-sm text-on-surface-variant">
+                  Instruções rigorosas passadas ao modelo de IA garantem a leitura analítica em busca de links de phishing maliciosos, urgência (faturas, trabalhos urgentes) e descarte de spam genérico, condensando informações em 3 linhas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Features -->
+          <div>
+            <p class="font-label text-secondary tracking-[0.3em] uppercase text-xs mb-3">Funcionalidades Extras</p>
+            <h2 class="text-3xl font-bold font-headline mb-8">Destaques do Bot</h2>
+
+            <div class="space-y-4">
+              <!-- Feature 1 -->
+              <div class="glass-card rounded-xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-on-surface-variant text-xl">summarize</span>
+                </div>
+                <div>
+                  <h4 class="font-bold mb-1">Relatórios Diários</h4>
+                  <p class="text-sm text-on-surface-variant">
+                    Uma rotina cronometrada agrupa todos os emails do dia, consolidando categorias e entregando um dashboard sumário no Discord no final do dia.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Feature 2 -->
+              <div class="glass-card rounded-xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-on-surface-variant text-xl">notification_important</span>
+                </div>
+                <div>
+                  <h4 class="font-bold mb-1">Proteção contra Phishing</h4>
+                  <p class="text-sm text-on-surface-variant">
+                    Identificadores de links são varridos e reportados imediatamente com ícones de alerta visual (⚠️) para proteger o usuário da abertura.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Feature 3 -->
+              <div class="glass-card rounded-xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-on-surface-variant text-xl">open_in_browser</span>
+                </div>
+                <div>
+                  <h4 class="font-bold mb-1">Ações Rápidas (Deep Links)</h4>
+                  <p class="text-sm text-on-surface-variant">
+                    Injeção de links do Gmail no Embed para "Responder", "Deletar" ou "Visualizar" diretamente através do click.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-4xl mx-auto text-center">
+        <h3 class="text-2xl font-bold mb-6">Explore as automações</h3>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="index.html#bots" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-label uppercase tracking-wider text-sm rounded-lg hover:bg-primary-light transition-colors">
+            <span class="material-symbols-outlined text-lg">arrow_back</span>
+            Ver Outros Bots
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8 bg-surface">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8 text-center">
+        <p class="text-xs font-label text-on-surface-variant/60">
+          © 2024 Leonardo Ribeiro de Almeida
+        </p>
+      </div>
+    </footer>
+  </main>
+</body>
+
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>InfoCheck | Leonardo R.A.</title>
+  <meta name="description" content="Central de Golpes: Plataforma Fullstack para prevenir, alertar e reportar fraudes.">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#0a0a0f",
+            "surface-container": "#14141a",
+            "surface-container-low": "#101015",
+            "surface-container-high": "#1a1a24",
+            "surface-container-highest": "#222230",
+            "primary": "#EF4444", /* Red for alert/scams */
+            "primary-light": "#F87171",
+            "primary-dark": "#B91C1C",
+            "secondary": "#F59E0B", /* Amber for warnings */
+            "accent": "#3B82F6", /* Blue for info/data */
+            "on-surface": "#ffffff",
+            "on-surface-variant": "#a1a1aa",
+          },
+          fontFamily: {
+            "headline": ["Inter", "sans-serif"],
+            "body": ["Inter", "sans-serif"],
+            "label": ["Space Grotesk", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    * { scroll-behavior: smooth; }
+    body {
+      background-color: #0a0a0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
+
+    .hero-bg {
+      background-image:
+        radial-gradient(ellipse at 10% 20%, rgba(239, 68, 68, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0a0f 0%, #14141a 100%);
+    }
+
+    .glass-card {
+      background: rgba(20, 20, 26, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glow-red {
+      box-shadow: 0 0 60px rgba(239, 68, 68, 0.3);
+    }
+
+    .glow-border {
+      position: relative;
+    }
+
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.5), rgba(245, 158, 11, 0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.6;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .animate-fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+
+    .tech-badge {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .tech-badge:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .feature-card {
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .stat-number {
+      background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+
+<body class="font-body">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-2 text-on-surface-variant hover:text-white transition-colors">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span class="font-label text-sm">Voltar ao Portfólio</span>
+      </a>
+      <a href="https://github.com/TheRibeiro" target="_blank" class="text-on-surface-variant hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center pt-20 pb-16 relative overflow-hidden">
+      <!-- Floating Orbs -->
+      <div class="absolute top-1/4 right-10 w-72 h-72 bg-primary/20 rounded-full blur-[100px] animate-float"></div>
+      <div class="absolute bottom-1/4 left-10 w-64 h-64 bg-secondary/10 rounded-full blur-[80px] animate-float" style="animation-delay: -3s;"></div>
+
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left: Content -->
+          <div>
+            <!-- Badge -->
+            <div class="animate-fade-in-up stagger-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 mb-6">
+              <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+              <span class="text-xs font-label uppercase tracking-widest text-primary">TRABALHO ACADÊMICO</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="animate-fade-in-up stagger-2 text-4xl md:text-5xl lg:text-6xl font-black font-headline tracking-tight mb-6">
+              <span class="text-white">InfoCheck</span><br>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Central de Golpes</span>
+            </h1>
+
+            <!-- Description -->
+            <p class="animate-fade-in-up stagger-3 text-lg text-on-surface-variant leading-relaxed mb-8 max-w-lg">
+              Um projeto acadêmico Fullstack projetado para ser uma plataforma colaborativa de denúncias: previna, alerte e verifique fraudes através de uma base de dados compartilhada alimentada por usuários reais e empresas.
+            </p>
+
+            <!-- Stats Row -->
+            <div class="animate-fade-in-up stagger-4 grid grid-cols-3 gap-6 mb-10">
+              <div class="text-center">
+                <p class="text-3xl md:text-4xl font-black stat-number">A3</p>
+                <p class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant mt-1">Projeto Base</p>
+              </div>
+              <div class="text-center">
+                <p class="text-3xl md:text-4xl font-black stat-number">3</p>
+                <p class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant mt-1">Camadas (MVC)</p>
+              </div>
+              <div class="text-center">
+                <p class="text-3xl md:text-4xl font-black stat-number">API</p>
+                <p class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant mt-1">Integração REST</p>
+              </div>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="animate-fade-in-up stagger-5 flex flex-wrap gap-2">
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">React + Vite</span>
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">Java Spring Boot</span>
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">MySQL</span>
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">Tailwind CSS</span>
+            </div>
+          </div>
+
+          <!-- Right: Hero Visual -->
+          <div class="animate-fade-in-up stagger-3 relative">
+            <div class="relative rounded-2xl overflow-hidden glow-border glow-red p-1 bg-surface-container">
+              <!-- Mockup App Frame -->
+              <div class="bg-[#101015] rounded-xl overflow-hidden shadow-2xl border border-white/5">
+                <!-- Browser Header -->
+                <div class="bg-[#1a1a24] px-4 py-3 flex items-center gap-2 border-b border-white/5">
+                  <div class="flex gap-1.5">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                  </div>
+                  <div class="bg-black/30 rounded-md text-center py-1 flex-1 mx-4 text-xs text-on-surface-variant font-mono">
+                    localhost:5173 /feed-alertas
+                  </div>
+                </div>
+                
+                <!-- Mockup Content -->
+                <div class="p-6 h-[400px] flex flex-col gap-4">
+                  <!-- Header mock -->
+                  <div class="flex justify-between items-center mb-2">
+                    <div class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-primary text-3xl">shield</span>
+                      <strong class="text-xl">InfoCheck</strong>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-surface-container-highest"></div>
+                  </div>
+
+                  <!-- Alert Card Mock -->
+                  <div class="bg-surface-container-highest rounded-lg p-4 border-l-4 border-primary">
+                    <div class="flex justify-between mb-2">
+                       <strong class="text-white text-sm">⚠️ Phishing SMS - Caixa Econômica</strong>
+                       <span class="text-xs text-gray-400">Há 5 min</span>
+                    </div>
+                    <p class="text-xs text-gray-300">Recebi um SMS com link falso pedindo para atualizar o iToken urgentemente.</p>
+                    <div class="mt-3 flex gap-2">
+                       <span class="bg-primary/20 text-primary px-2 py-0.5 rounded text-[10px] font-bold">SMS</span>
+                       <span class="bg-primary/20 text-primary px-2 py-0.5 rounded text-[10px] font-bold">Contato: (11) 9999-9999</span>
+                    </div>
+                  </div>
+
+                  <!-- Alert Card Mock 2 -->
+                  <div class="bg-surface-container-highest rounded-lg p-4 border-l-4 border-secondary opacity-70">
+                    <div class="flex justify-between mb-2">
+                       <strong class="text-white text-sm">Falso Boleto de IPVA</strong>
+                       <span class="text-xs text-gray-400">Há 20 min</span>
+                    </div>
+                    <p class="text-xs text-gray-300">Site se passando pelo Detran emite boleto fraudulento com beneficiário CPF de pessoa física.</p>
+                  </div>
+                  
+                  <!-- Button Mock -->
+                  <div class="mt-auto text-center">
+                    <button class="bg-primary text-white w-full py-2 rounded-md font-bold text-sm hover:bg-primary-dark transition">Nova Denúncia</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-24 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Funcionalidades</p>
+          <h2 class="text-3xl md:text-4xl font-bold font-headline mb-4">Como a plataforma atua</h2>
+          <p class="text-on-surface-variant max-w-2xl mx-auto">
+            Criada para empoderar o cidadão a reportar ativamente tentativas de fraude e evitar que outras pessoas sejam vítimas.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Feature 1 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="flex justify-between items-start mb-4">
+              <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary">report</span>
+              </div>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Denúncia Elaborada</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Formulários detalhados para relatar o golpe sofrido, incluindo evidências, contato do golpista, canal da fraude (WhatsApp, Email, Telefone) e modus operandi.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="flex justify-between items-start mb-4">
+              <div class="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-secondary">verified</span>
+              </div>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Verificador de Contato</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              O usuário pode buscar por um número de telefone, chaves PIX ou e-mails suspeitos antes de realizar uma transação, verificando no banco de dados do InfoCheck se já há denúncias daquele alvo.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="flex justify-between items-start mb-4">
+              <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-accent">monitoring</span>
+              </div>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Estatísticas e Feed</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Feed público interativo mostrando a lista dos alertas mais recentes em tempo real, junto com páginas de estatísticas listando "Golpes mais relatados por Banco" para mapeamento de incidências.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Details Section -->
+    <section class="py-24 px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+          <div>
+            <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Base de Código</p>
+            <h2 class="text-3xl font-bold font-headline mb-8">Arquitetura Fullstack</h2>
+            <div class="space-y-6">
+              
+              <div class="glass-card rounded-xl p-6 border-l-4 border-[#61DAFB]">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="material-symbols-outlined text-[#61DAFB]">code</span>
+                  <h3 class="font-bold">Frontend: React.js & Vite</h3>
+                </div>
+                <p class="text-sm text-on-surface-variant mb-4">
+                  Construído para ser rápido e interativo (SPA). Roteamento estruturado para Páginas <i>(Login, Dashboard, FeedAlertas, Registro...)</i> e estilizado modernamente garantindo navegabilidade e UI amigável.
+                </p>
+              </div>
+
+              <div class="glass-card rounded-xl p-6 border-l-4 border-[#6DB33F]">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="material-symbols-outlined text-[#6DB33F]">coffee</span>
+                  <h3 class="font-bold">Backend: Java Spring Boot</h3>
+                </div>
+                <p class="text-sm text-on-surface-variant">
+                  A espinha dorsal da aplicação rodando com Spring Boot atuando como a API RESTful. Trata as camadas de segurança, modelagem das conexões (Entities), validações de persistência e expõe os Endpoints consumidos pelo React.
+                </p>
+              </div>
+              
+              <div class="glass-card rounded-xl p-6 border-l-4 border-[#00758F]">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="material-symbols-outlined text-[#00758F]">storage</span>
+                  <h3 class="font-bold">Database: MySQL</h3>
+                </div>
+                <p class="text-sm text-on-surface-variant">
+                  Banco de dados relacional para lidar com uma estrutura sólida de Usuários, Empresas e Entidades de Denúncias, garantindo a integridade dos dados registrados pelas vítimas.
+                </p>
+              </div>
+
+            </div>
+          </div>
+          
+          <div>
+            <p class="font-label text-secondary tracking-[0.3em] uppercase text-xs mb-3">O Contexto</p>
+            <h2 class="text-3xl font-bold font-headline mb-8">O Propósito do Projeto</h2>
+            <div class="space-y-4">
+              <div class="glass-card rounded-xl p-6 flex flex-col items-start gap-4">
+                 <p class="text-on-surface-variant leading-relaxed">
+                    Este sistema foi desenvolvido como parte de um grande <strong>Trabalho A3 da Faculdade</strong>.
+                 </p>
+                 <p class="text-on-surface-variant leading-relaxed">
+                    A ideia era solucionar uma dor contemporânea gritante na sociedade moderna: o aumento estratosférico de golpes cibernéticos. Com bancos cada vez mais digitais, a população vulnerável muitas vezes acaba caindo em ciladas.
+                 </p>
+                 <p class="text-on-surface-variant leading-relaxed">
+                    Sendo assim, desenhamos e codamos a <strong>Central de Golpes (InfoCheck)</strong> unificando tecnologia de ponta (API Java + React SPA Componentizado) dentro das melhores práticas de arquitetura MVC ensinadas ao longo do semestre.
+                 </p>
+                 <p class="mt-4 pt-4 border-t border-white/10 w-full text-sm font-label text-primary uppercase">
+                    Status: Concluído (Trabalho Acadêmico)
+                 </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-4xl mx-auto text-center">
+        <h3 class="text-2xl font-bold mb-6">Explore o Portfólio</h3>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="index.html#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-label uppercase tracking-wider text-sm rounded-lg hover:bg-primary-dark transition-colors">
+            <span class="material-symbols-outlined text-lg">arrow_back</span>
+            Ver Outros Projetos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8 bg-surface">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8 text-center">
+        <p class="text-xs font-label text-on-surface-variant/60">
+          © 2024 Leonardo Ribeiro de Almeida
+        </p>
+      </div>
+    </footer>
+  </main>
+</body>
+
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Arkheron Custom Bot | Leonardo R.A.</title>
+  <meta name="description" content="Bot de Discord para criar e gerenciar salas de partidas personalizadas (Custom Games) automaticamente.">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#0a0a0f",
+            "surface-container": "#14141a",
+            "surface-container-low": "#101015",
+            "surface-container-high": "#1a1a24",
+            "surface-container-highest": "#222230",
+            "primary": "#5865F2", /* Discord blurple */
+            "primary-light": "#7289da",
+            "primary-dark": "#4752c4",
+            "secondary": "#99aab5",
+            "accent": "#fee75c",
+            "discord-bg": "#313338",
+            "discord-embed": "#2B2D31",
+            "discord-hover": "#3F4147",
+            "discord-button": "#5865F2",
+            "discord-button-red": "#DA373C",
+            "discord-button-green": "#248046",
+            "on-surface": "#ffffff",
+            "on-surface-variant": "#a1a1aa",
+          },
+          fontFamily: {
+            "headline": ["Inter", "sans-serif"],
+            "body": ["Inter", "sans-serif"],
+            "label": ["Space Grotesk", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    * { scroll-behavior: smooth; }
+    body {
+      background-color: #0a0a0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
+
+    /* Background Effects */
+    .hero-bg {
+      background-image:
+        radial-gradient(ellipse at 10% 20%, rgba(88, 101, 242, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(254, 231, 92, 0.05) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0a0f 0%, #14141a 100%);
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: rgba(20, 20, 26, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glow-blurple {
+      box-shadow: 0 0 60px rgba(88, 101, 242, 0.3);
+    }
+
+    .glow-border {
+      position: relative;
+    }
+
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(88, 101, 242, 0.5), rgba(153, 170, 181, 0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.6;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .animate-fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+
+    .tech-badge {
+      background: rgba(88, 101, 242, 0.1);
+      border: 1px solid rgba(88, 101, 242, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .tech-badge:hover {
+      background: rgba(88, 101, 242, 0.2);
+      border-color: rgba(88, 101, 242, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .feature-card {
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(88, 101, 242, 0.4);
+    }
+    
+    .discord-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      color: white;
+      transition: background-color 0.2s;
+    }
+  </style>
+</head>
+
+<body class="font-body">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-2 text-on-surface-variant hover:text-white transition-colors">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span class="font-label text-sm">Voltar ao Portfólio</span>
+      </a>
+      <a href="https://github.com/TheRibeiro" target="_blank" class="text-on-surface-variant hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center pt-20 pb-16 relative overflow-hidden">
+      <!-- Floating Orbs -->
+      <div class="absolute top-1/4 right-10 w-72 h-72 bg-primary/20 rounded-full blur-[100px] animate-float"></div>
+      <div class="absolute bottom-1/4 left-10 w-64 h-64 bg-accent/10 rounded-full blur-[80px] animate-float" style="animation-delay: -3s;"></div>
+
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left: Content -->
+          <div>
+            <!-- Badge -->
+            <div class="animate-fade-in-up stagger-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 mb-6">
+              <span class="material-symbols-outlined text-primary text-sm">dns</span>
+              <span class="text-xs font-label uppercase tracking-widest text-primary-light">Discord Bot</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="animate-fade-in-up stagger-2 text-4xl md:text-5xl lg:text-6xl font-black font-headline tracking-tight mb-6">
+              <span class="text-white">Arkheron</span><br>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">Custom Bot</span>
+            </h1>
+
+            <!-- Description -->
+            <p class="animate-fade-in-up stagger-3 text-lg text-on-surface-variant leading-relaxed mb-8 max-w-lg">
+              Bot avançado para criação e gerenciamento automático de salas privadas de <strong>Custom Game</strong>. Controle total via botões e modais diretamente da interface do Discord.
+            </p>
+
+            <!-- Key Features Quick List -->
+            <div class="animate-fade-in-up stagger-4 space-y-3 mb-10 text-sm">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary">add_circle</span>
+                <span class="text-on-surface-variant">Criação de Canais Privados Instantâneos</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary">admin_panel_settings</span>
+                <span class="text-on-surface-variant">Controle Granular de Liderança (Kick, Transfer)</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary">history</span>
+                <span class="text-on-surface-variant">Log de Histórico de Partidas e Notificações Customizadas</span>
+              </div>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="animate-fade-in-up stagger-5 flex flex-wrap gap-2">
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">Discord.js v14</span>
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">Node.js</span>
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">Interactions API</span>
+            </div>
+          </div>
+
+          <!-- Right: Visual (Discord UI Mockup in HTML) -->
+          <div class="animate-fade-in-up stagger-3 relative">
+            <div class="relative rounded-2xl overflow-hidden glow-border glow-blurple p-4 lg:p-6 bg-surface-container">
+              
+              <!-- Discord App UI Mockup -->
+              <div class="w-full bg-discord-bg rounded-xl overflow-hidden shadow-2xl border border-white/5 font-['Inter']">
+                <!-- Discord Messages Area -->
+                <div class="p-4 space-y-4">
+                  
+                  <!-- Main Embed Message -->
+                  <div class="flex gap-4">
+                    <div class="w-10 h-10 rounded-full bg-surface-container-high flex border border-white/10 items-center justify-center flex-shrink-0 overflow-hidden">
+                       <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuADmTxANaZdQUSW881irMnJtxQVp034a2TNZw8_ACCXEKceQOcr22xU1XrWPany_gIU3ngUlHRMKRqIQYTzHrcAT67ZKQZXltbcYkWYoSozZ6utOVXBDLnfpcnCWK_hnUcIc_pG7ggMoCoBJj5ME65HsH_-e7K5H_Ec8CKj4nXWGwXqfZMDWwS4GdrYuWgDjq1BYLnwdhKRV5PVQl7erz9TIUhWh2Td_z4Fhx80RtEbO2H8A2aDRjMMwoJTKbo-YCsqdwrQadV-h-qg" class="w-full h-full object-cover" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'white\'><path d=\'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z\'/></svg>'">
+                    </div>
+                    <div>
+                      <div class="flex items-baseline gap-2 mb-1">
+                        <span class="text-white font-medium hover:underline cursor-pointer">ARKHERON CUSTOM BOT</span>
+                        <span class="bg-[#5865F2] text-white text-[10px] px-1 rounded font-bold">APP</span>
+                        <span class="text-xs text-gray-400">Hoje às 20:42</span>
+                      </div>
+                      
+                      <!-- Discord Embed -->
+                      <div class="bg-discord-embed rounded max-w-sm border-l-4 border-[#9b59b6] p-4 mt-1 shadow-sm">
+                        <div class="text-white font-bold text-base mb-3 flex items-center gap-2">
+                          📚 Como Funciona — Custom Game
+                        </div>
+                        <div class="text-sm text-gray-300 space-y-3 leading-relaxed">
+                           <p>Bem-vindo ao sistema de <strong>Custom Game</strong> do Arkheron SA!<br>Aqui você pode criar e participar de salas de partidas personalizadas.</p>
+                           
+                           <div>
+                             <p class="font-bold text-white mb-1">📋 Passo a passo:</p>
+                             <div class="pl-1 space-y-0.5">
+                               <p><span class="inline-block bg-[#5865F2] text-white w-4 h-4 rounded text-center leading-4 text-xs font-bold mr-1">1</span> Vá ao canal de salas e clique em "🎮 Criar Sala"</p>
+                               <p><span class="inline-block bg-[#5865F2] text-white w-4 h-4 rounded text-center leading-4 text-xs font-bold mr-1">2</span> Preencha o nome e o código do lobby</p>
+                               <p><span class="inline-block bg-[#5865F2] text-white w-4 h-4 rounded text-center leading-4 text-xs font-bold mr-1">3</span> Jogadores entram clicando em "✅ Entrar na Sala"</p>
+                               <p><span class="inline-block bg-[#5865F2] text-white w-4 h-4 rounded text-center leading-4 text-xs font-bold mr-1">4</span> O código aparece no canal privado + DM</p>
+                               <p><span class="inline-block bg-[#5865F2] text-white w-4 h-4 rounded text-center leading-4 text-xs font-bold mr-1">5</span> Ao terminar, vote para fechar a sala</p>
+                             </div>
+                           </div>
+
+                           <div>
+                             <p class="font-bold text-white mb-1">🔔 Notificações:</p>
+                             <p>Ative as notificações clicando em "🔔 Notificações" no canal de salas. Você será mencionado sempre que uma nova sala for criada!</p>
+                           </div>
+                           
+                           <p class="italic text-xs text-gray-400 mt-4">Clique nos botões abaixo para saber mais sobre cada funcionalidade.</p>
+                        </div>
+                        <div class="text-[10px] text-gray-400 mt-3 pt-2 border-t border-white/5">
+                          Arkheron SA • Custom Game
+                        </div>
+                      </div>
+                      
+                      <!-- Discord Buttons -->
+                      <div class="flex flex-wrap gap-2 mt-2 max-w-sm">
+                        <div class="discord-btn bg-discord-button hover:bg-[#4752c4]">🎮 Criar Sala</div>
+                        <div class="discord-btn bg-discord-button hover:bg-[#4752c4]">📦 Votação</div>
+                        <div class="discord-btn bg-discord-button hover:bg-[#4752c4]">👑 Liderança</div>
+                        <div class="discord-btn bg-discord-button hover:bg-[#4752c4]">⚠️ Limites</div>
+                        <div class="discord-btn bg-discord-button hover:bg-[#4752c4]">🔑 Código</div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-24 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">User Flow</p>
+          <h2 class="text-3xl md:text-4xl font-bold font-headline mb-4">A Jornada do Jogador</h2>
+          <p class="text-on-surface-variant max-w-2xl mx-auto">
+            Processo otimizado com interfaces nativas do Discord Modal
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Step 1 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined text-primary">dynamic_form</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">1. Modal de Criação</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              O bot escuta o clique no botão "Criar Sala" e abre um modal nativo para inserir <strong>Nome da sala</strong> e <strong>Código do lobby</strong> de forma privada e segura.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined text-primary">vpn_key</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">2. Canal Protegido</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              O bot cria automaticamente um canal temporário na categoria correta, restringe acessos apenas para participantes (até 60 pessoas) e oculta os códigos de quem está fora.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined text-primary">admin_panel_settings</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">3. Painel do Líder</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Dentro da sala, apenas o líder visualiza opções destrutivas como: <strong>Iniciar, Encerrar, Alterar Código</strong> ou <strong>Transferir Liderança</strong>, garantindo total autonomia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Room UI Section -->
+    <section class="py-24 px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          
+          <!-- Embedded Channel View Preview -->
+          <div class="relative rounded-2xl overflow-hidden glow-border p-6 bg-surface-container">
+            <div class="bg-discord-bg rounded-xl p-4 shadow-xl border border-white/5 font-['Inter']">
+               <div class="flex gap-4">
+                 <div class="w-10 h-10 rounded-full bg-surface-container-high flex border border-white/10 items-center justify-center flex-shrink-0">
+                    <span class="text-xs font-bold">BOT</span>
+                 </div>
+                 <div class="w-full">
+                    <div class="flex items-baseline gap-2 mb-1">
+                      <span class="text-white font-medium">ARKHERON CUSTOM BOT</span>
+                      <span class="text-xs text-primary">@leomaneiro</span>
+                    </div>
+                    <div class="bg-discord-embed rounded border-l-4 border-yellow-500 p-4 mt-1">
+                      <div class="text-white font-bold text-sm mb-2">🎮 TESTE — Canal Privado</div>
+                      <p class="text-xs text-gray-300 mb-3">Bem-vindo! O código do lobby e a lista de participantes estão abaixo. <i class="text-gray-400">Botões de gerenciamento são exclusivos do líder.</i></p>
+                      
+                      <div class="mb-3">
+                         <p class="text-xs font-bold text-white mb-1">🔑 Código do Lobby</p>
+                         <div class="bg-[#1E1F22] p-2 rounded border border-white/5 text-sm font-mono tracking-widest text-white">TESTE</div>
+                      </div>
+                      
+                      <div class="grid grid-cols-2 gap-2 text-xs mb-2">
+                         <div>
+                            <p class="font-bold text-white"><span class="material-symbols-outlined text-[14px] align-middle">group</span> Participantes</p>
+                            <p class="text-gray-300">1/60</p>
+                         </div>
+                         <div>
+                            <p class="font-bold text-white">👑 Líder</p>
+                            <p class="text-primary bg-primary/10 inline-block px-1 rounded">@leomaneiro</p>
+                         </div>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-3">
+                       <div class="discord-btn bg-discord-button hover:bg-[#4752c4]">🏁 Partida Acabou</div>
+                       <div class="discord-btn bg-[#4E5058] hover:bg-[#6D6F78]">🚪 Sair da Sala</div>
+                       <div class="discord-btn bg-discord-button-green hover:bg-[#1a6334]">▶️ Iniciar Partida</div>
+                       <div class="discord-btn bg-discord-button hover:bg-[#4752c4]">✏️ Alterar Código</div>
+                       <div class="discord-btn bg-discord-button-red hover:bg-[#a1282c]">🏁 Encerrar Partida</div>
+                       <div class="discord-btn bg-discord-button-red hover:bg-[#a1282c]">🗑️ Fechar Sala</div>
+                    </div>
+                 </div>
+               </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div>
+            <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Interface na Prática</p>
+            <h2 class="text-3xl font-bold font-headline mb-6">O Canal Privado</h2>
+            <p class="text-on-surface-variant mb-6 leading-relaxed">
+              O ápice do bot é a geração automática de um canal fechado que agrupa todas as informações vitais e o Hub de Comandos dos usuários. Tudo é gerenciado através de botões, melhorando infinitamente a Experiência do Usuário, que abandona completamente o uso de "comandos textuais (slash commands)".
+            </p>
+            <ul class="space-y-4 text-sm text-on-surface-variant">
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary mt-0.5">verified_user</span>
+                <div>
+                  <strong class="text-white block">Botões Condicionais</strong>
+                  <p>A API do Discord verifica o ID do autor para exibir/esconder as opções que são exclusivas de um líder (como fechar sala, alterar senha).</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary mt-0.5">auto_delete</span>
+                <div>
+                  <strong class="text-white block">Limpeza Programada</strong>
+                  <p>Salas abandonadas ou partidas encerradas disparam o auto-delete do canal em background, mantendo a ordem do servidor e escalando centenas de partidas.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-4xl mx-auto text-center">
+        <h3 class="text-2xl font-bold mb-6">Explore o desenvolvimento</h3>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="index.html#bots" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-label uppercase tracking-wider text-sm rounded-lg hover:bg-primary-light transition-colors">
+            <span class="material-symbols-outlined text-lg">arrow_back</span>
+            Voltar aos Bots
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8 bg-surface">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8 text-center">
+        <p class="text-xs font-label text-on-surface-variant/60">
+          © 2024 Leonardo Ribeiro de Almeida
+        </p>
+      </div>
+    </footer>
+  </main>
+</body>
+
+</html>

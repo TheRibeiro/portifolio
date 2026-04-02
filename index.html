@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>LEONARDO R.A. | Developer Lab</title>
+  <meta name="description" content="Portfólio de Leonardo Ribeiro de Almeida - Estudante de Ciência da Computação explorando desenvolvimento de software, IA e automação.">
+  <meta name="author" content="Leonardo Ribeiro de Almeida">
+  <meta name="keywords" content="desenvolvedor, portfólio, automação, IA, PHP, Discord Bot, Low Code, N8N, Leonardo Ribeiro">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://theribeiro.github.io/">
+  <meta property="og:title" content="Leonardo R.A. | Developer Lab">
+  <meta property="og:description" content="Estudante de CC explorando IA, automação e desenvolvimento. Projetos reais com +1400 partidas e +300 usuários.">
+  <meta property="og:image" content="https://theribeiro.github.io/foto%20leo.jpg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://theribeiro.github.io/">
+  <meta property="twitter:title" content="Leonardo R.A. | Developer Lab">
+  <meta property="twitter:description" content="Estudante de CC explorando IA, automação e desenvolvimento. Projetos reais com +1400 partidas e +300 usuários.">
+  <meta property="twitter:image" content="https://theribeiro.github.io/foto%20leo.jpg">
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#0e0e0e",
+            "surface-container": "#1a1919",
+            "surface-container-low": "#131313",
+            "surface-container-high": "#201f1f",
+            "surface-container-highest": "#262626",
+            "surface-container-lowest": "#000000",
+            "primary": "#a3a6ff",
+            "primary-dim": "#6063ee",
+            "primary-container": "#9396ff",
+            "secondary": "#53ddfc",
+            "secondary-dim": "#40ceed",
+            "tertiary": "#ff9dd1",
+            "on-surface": "#ffffff",
+            "on-surface-variant": "#adaaaa",
+            "on-primary": "#0f00a4",
+            "outline": "#777575",
+            "outline-variant": "#494847",
+          },
+          fontFamily: {
+            "headline": ["Inter", "sans-serif"],
+            "body": ["Inter", "sans-serif"],
+            "label": ["Space Grotesk", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"],
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out forwards',
+            'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+            'fade-in-left': 'fadeInLeft 0.8s ease-out forwards',
+            'fade-in-right': 'fadeInRight 0.8s ease-out forwards',
+            'scale-in': 'scaleIn 0.5s ease-out forwards',
+            'slide-up': 'slideUp 0.6s ease-out forwards',
+            'glow-pulse': 'glowPulse 2s ease-in-out infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'typing': 'typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite',
+            'gradient-shift': 'gradientShift 8s ease infinite',
+            'bounce-subtle': 'bounceSubtle 2s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeInLeft: {
+              '0%': { opacity: '0', transform: 'translateX(-30px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            fadeInRight: {
+              '0%': { opacity: '0', transform: 'translateX(30px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            scaleIn: {
+              '0%': { opacity: '0', transform: 'scale(0.9)' },
+              '100%': { opacity: '1', transform: 'scale(1)' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(100%)' },
+              '100%': { transform: 'translateY(0)' },
+            },
+            glowPulse: {
+              '0%, 100%': { boxShadow: '0 0 20px rgba(163, 166, 255, 0.3)' },
+              '50%': { boxShadow: '0 0 40px rgba(163, 166, 255, 0.6)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            typing: {
+              'from': { width: '0' },
+              'to': { width: '100%' },
+            },
+            'blink-caret': {
+              'from, to': { borderColor: 'transparent' },
+              '50%': { borderColor: '#a3a6ff' },
+            },
+            gradientShift: {
+              '0%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+              '100%': { backgroundPosition: '0% 50%' },
+            },
+            bounceSubtle: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-5px)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* Base Styles */
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0e0e0e;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0e0e0e;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #494847;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #777575;
+    }
+
+    /* Glass Effects */
+    .glass-card {
+      background: rgba(26, 25, 25, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .glass-nav {
+      background: rgba(14, 14, 14, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* Glow Effects */
+    .glow-border {
+      box-shadow: inset 0 0 0 1px rgba(163, 166, 255, 0.1);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glow-border:hover {
+      box-shadow: inset 0 0 0 1px rgba(163, 166, 255, 0.4),
+        0 0 30px rgba(163, 166, 255, 0.15),
+        0 0 60px rgba(163, 166, 255, 0.05);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 40px rgba(163, 166, 255, 0.5);
+    }
+
+    /* Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.02;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-left.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-right.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-scale.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Stagger Animation Delays */
+    .stagger-1 {
+      transition-delay: 0.1s;
+    }
+
+    .stagger-2 {
+      transition-delay: 0.2s;
+    }
+
+    .stagger-3 {
+      transition-delay: 0.3s;
+    }
+
+    .stagger-4 {
+      transition-delay: 0.4s;
+    }
+
+    .stagger-5 {
+      transition-delay: 0.5s;
+    }
+
+    .stagger-6 {
+      transition-delay: 0.6s;
+    }
+
+    /* Parallax Background Orbs */
+    .parallax-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      transition: transform 0.1s ease-out;
+    }
+
+    /* Typing Animation */
+    .typing-text {
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 3px solid #a3a6ff;
+      animation: typing 3s steps(30, end) forwards, blink-caret 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from {
+        width: 0
+      }
+
+      to {
+        width: 100%
+      }
+    }
+
+    @keyframes blink-caret {
+
+      from,
+      to {
+        border-color: transparent
+      }
+
+      50% {
+        border-color: #a3a6ff
+      }
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: linear-gradient(135deg, #a3a6ff 0%, #53ddfc 50%, #ff9dd1 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 8s ease infinite;
+    }
+
+    /* Project Card Hover Effects */
+    .project-card {
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(163, 166, 255, 0.1) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      border-radius: inherit;
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Skill Card Hover */
+    .skill-card {
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      background: rgba(163, 166, 255, 0.1);
+    }
+
+    /* Timeline Line Animation */
+    .timeline-line {
+      position: relative;
+    }
+
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2px;
+      height: 0;
+      background: linear-gradient(180deg, #a3a6ff 0%, #53ddfc 100%);
+      transition: height 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .timeline-line.active::before {
+      height: 100%;
+    }
+
+    /* Button Hover Effects */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+      transform: translateX(100%);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(163, 166, 255, 0.3);
+    }
+
+    /* Magnetic Button Effect */
+    .magnetic-btn {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Link Underline Animation */
+    .link-hover {
+      position: relative;
+    }
+
+    .link-hover::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #a3a6ff;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .link-hover:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, #a3a6ff, #53ddfc);
+      z-index: 9999;
+      transition: width 0.1s ease;
+    }
+
+    /* Cursor Glow (Desktop only) */
+    @media (min-width: 1024px) {
+      .cursor-glow {
+        position: fixed;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(163, 166, 255, 0.1) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.3s ease;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-body selection:bg-primary selection:text-on-primary">
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Cursor Glow -->
+  <div class="cursor-glow hidden lg:block" id="cursorGlow"></div>
+
+  <!-- Grain Overlay -->
+  <div class="grain-overlay"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 glass-nav border-b border-outline-variant/10">
+    <div class="flex justify-between items-center px-6 lg:px-8 py-4 max-w-7xl mx-auto">
+      <a href="#"
+        class="text-xl font-label font-bold tracking-tighter text-white hover:text-primary transition-colors duration-300">
+        LRA<span class="text-primary">.</span>DEV
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-8 font-label font-medium tracking-wide text-sm">
+        <a class="text-on-surface-variant hover:text-primary link-hover transition-colors duration-300"
+          href="#about">Sobre</a>
+        <a class="text-on-surface-variant hover:text-primary link-hover transition-colors duration-300"
+          href="#bots">Bots</a>
+        <a class="text-on-surface-variant hover:text-primary link-hover transition-colors duration-300"
+          href="#projects">Projetos</a>
+        <a class="text-on-surface-variant hover:text-primary link-hover transition-colors duration-300"
+          href="#trajectory">Trajetória</a>
+        <a class="text-on-surface-variant hover:text-primary link-hover transition-colors duration-300"
+          href="#skills">Skills</a>
+      </div>
+
+      <div class="hidden md:flex items-center space-x-4">
+        <a href="https://github.com/TheRibeiro" target="_blank" rel="noopener noreferrer"
+          class="text-on-surface-variant hover:text-white transition-colors duration-300 p-2">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/leonardoribeiroo" target="_blank" rel="noopener noreferrer"
+          class="text-on-surface-variant hover:text-white transition-colors duration-300 p-2">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </svg>
+        </a>
+        <a href="#contact"
+          class="btn-primary magnetic-btn bg-primary text-on-primary px-5 py-2.5 text-xs font-label uppercase tracking-widest rounded-sm">
+          Contato
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button class="md:hidden text-white p-2" id="mobileMenuBtn" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu fixed inset-y-0 right-0 w-full max-w-sm bg-surface-container z-50 p-8 md:hidden"
+      id="mobileMenu">
+      <button class="absolute top-4 right-4 text-white p-2" id="mobileMenuClose" aria-label="Fechar menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <nav class="flex flex-col space-y-6 mt-16 font-label text-lg">
+        <a class="text-white hover:text-primary transition-colors" href="#about">Sobre</a>
+        <a class="text-white hover:text-primary transition-colors" href="#bots">Bots</a>
+        <a class="text-white hover:text-primary transition-colors" href="#projects">Projetos</a>
+        <a class="text-white hover:text-primary transition-colors" href="#trajectory">Trajetória</a>
+        <a class="text-white hover:text-primary transition-colors" href="#skills">Skills</a>
+        <hr class="border-outline-variant/20">
+        <div class="flex space-x-4">
+          <a href="https://github.com/TheRibeiro" target="_blank"
+            class="text-on-surface-variant hover:text-white">GitHub</a>
+          <a href="https://www.linkedin.com/in/leonardoribeiroo" target="_blank"
+            class="text-on-surface-variant hover:text-white">LinkedIn</a>
+        </div>
+      </nav>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+      <!-- Parallax Background Orbs -->
+      <div class="parallax-orb w-[500px] h-[500px] bg-primary/20 top-1/4 right-0" id="orb1"></div>
+      <div class="parallax-orb w-[400px] h-[400px] bg-secondary/10 bottom-1/4 left-1/4" id="orb2"></div>
+      <div class="parallax-orb w-[300px] h-[300px] bg-tertiary/10 top-1/3 left-0" id="orb3"></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-6 lg:px-8 text-center">
+        <!-- Badge -->
+        <div
+          class="reveal stagger-1 inline-flex items-center space-x-2 px-4 py-2 bg-surface-container rounded-full border border-outline-variant/15 mb-8">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span class="text-xs font-label uppercase tracking-[0.2em] text-on-surface-variant">Aprendendo &
+            Construindo</span>
+        </div>
+
+        <!-- Main Heading -->
+        <h1
+          class="reveal stagger-2 text-5xl md:text-7xl lg:text-8xl font-black font-headline tracking-tighter text-white leading-[0.95] mb-6">
+          Leonardo<br>
+          <span class="gradient-text">Ribeiro de Almeida</span>
+        </h1>
+
+        <!-- Subtitle with Typing Effect -->
+        <div class="reveal stagger-3 flex justify-center mb-8">
+          <p class="text-lg md:text-xl text-on-surface-variant font-label">
+            <span class="text-primary">></span>
+            <span id="typingText" class="inline-block"></span>
+            <span class="animate-pulse">|</span>
+          </p>
+        </div>
+
+        <!-- Description -->
+        <p
+          class="reveal stagger-4 text-lg md:text-xl text-on-surface-variant max-w-2xl mx-auto font-body leading-relaxed mb-12">
+          Estudante de Ciência da Computação explorando o desenvolvimento de software,
+          automação e inteligência artificial. Cada projeto é uma oportunidade de aprender algo novo.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="reveal stagger-5 flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#projects"
+            class="btn-primary magnetic-btn bg-gradient-to-r from-primary to-primary-dim text-on-primary px-8 py-4 text-sm font-label uppercase tracking-widest rounded-sm inline-flex items-center justify-center gap-2">
+            <span>Ver Projetos</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a href="https://github.com/TheRibeiro" target="_blank"
+            class="magnetic-btn bg-surface-container border border-outline-variant/20 text-white px-8 py-4 text-sm font-label uppercase tracking-widest rounded-sm hover:bg-surface-container-high hover:border-primary/30 transition-all duration-300 inline-flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="reveal stagger-6 absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce-subtle">
+          <div class="w-6 h-10 border-2 border-outline-variant/30 rounded-full flex justify-center pt-2">
+            <div class="w-1 h-3 bg-primary rounded-full animate-bounce"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 lg:py-32 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Left: Photo + Terminal -->
+          <div class="reveal-left relative">
+            <div class="relative max-w-md mx-auto">
+              <!-- Photo -->
+              <div class="relative mb-6">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/30 to-secondary/30 rounded-full blur-2xl opacity-50"></div>
+                <div class="relative w-48 h-48 mx-auto">
+                  <div class="absolute inset-0 rounded-full border-2 border-primary/30 animate-pulse"></div>
+                  <img
+                    src="foto leo.jpg"
+                    alt="Leonardo Ribeiro de Almeida"
+                    class="w-full h-full object-cover rounded-full border-4 border-surface-container-high shadow-2xl"
+                  />
+                </div>
+              </div>
+
+              <!-- Terminal Window -->
+              <div class="relative glass-card rounded-lg p-6">
+                <div class="flex items-center space-x-2 mb-4">
+                  <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                  <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                  <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                  <span class="ml-4 text-xs font-mono text-on-surface-variant">about.js</span>
+                </div>
+                <div class="font-mono text-sm space-y-2">
+                  <p><span class="text-primary">const</span> <span class="text-secondary">developer</span> = {</p>
+                  <p class="pl-4"><span class="text-on-surface-variant">name:</span> <span
+                      class="text-tertiary">"Leonardo R.A."</span>,</p>
+                  <p class="pl-4"><span class="text-on-surface-variant">role:</span> <span class="text-tertiary">"CS
+                      Student"</span>,</p>
+                  <p class="pl-4"><span class="text-on-surface-variant">location:</span> <span
+                      class="text-tertiary">"Brasil"</span>,</p>
+                  <p class="pl-4"><span class="text-on-surface-variant">status:</span> <span
+                      class="text-tertiary">"Aprendendo..."</span>,</p>
+                  <p class="pl-4"><span class="text-on-surface-variant">interests:</span> [</p>
+                  <p class="pl-8"><span class="text-tertiary">"IA"</span>, <span
+                      class="text-tertiary">"Automação"</span>,</p>
+                  <p class="pl-8"><span class="text-tertiary">"Bots"</span>, <span class="text-tertiary">"Web
+                      Dev"</span></p>
+                  <p class="pl-4">]</p>
+                  <p>};</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Content -->
+          <div class="reveal-right space-y-6">
+            <div>
+              <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Sobre Mim</p>
+              <h2 class="text-3xl md:text-4xl font-bold font-headline mb-6">
+                Construindo enquanto <span class="gradient-text">aprendo</span>
+              </h2>
+            </div>
+
+            <div class="space-y-4 text-on-surface-variant leading-relaxed">
+              <p>
+                Sou estudante de Ciência da Computação com background em finanças (Tesouraria e Contas a Pagar).
+                Essa combinação me dá uma perspectiva única sobre como sistemas e processos podem ser otimizados.
+              </p>
+              <p>
+                Não sou expert — estou aprendendo. Cada projeto aqui representa um passo na minha jornada.
+                Alguns funcionam bem, outros são experimentos. Todos me ensinaram algo.
+              </p>
+              <p>
+                Meu foco atual: aprender mais sobre IA e suas ramificações, explorando as possibilidades
+                de automação e criação de soluções inteligentes.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-4">
+              <span
+                class="px-4 py-2 bg-surface-container rounded-sm text-xs font-label uppercase tracking-wider text-on-surface-variant border border-outline-variant/10">
+                Tesouraria
+              </span>
+              <span
+                class="px-4 py-2 bg-surface-container rounded-sm text-xs font-label uppercase tracking-wider text-on-surface-variant border border-outline-variant/10">
+                Contas a Pagar
+              </span>
+              <span
+                class="px-4 py-2 bg-surface-container rounded-sm text-xs font-label uppercase tracking-wider text-on-surface-variant border border-outline-variant/10">
+                SQL
+              </span>
+              <span
+                class="px-4 py-2 bg-surface-container rounded-sm text-xs font-label uppercase tracking-wider text-on-surface-variant border border-outline-variant/10">
+                IAs / LLMs
+              </span>
+              <span
+                class="px-4 py-2 bg-surface-container rounded-sm text-xs font-label uppercase tracking-wider text-on-surface-variant border border-outline-variant/10">
+                Low Code
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bots Section -->
+    <section id="bots" class="py-24 lg:py-32 px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Header -->
+        <div class="reveal flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+          <div>
+            <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Automação</p>
+            <h2 class="text-3xl md:text-4xl font-bold font-headline">Bots & Automações</h2>
+            <p class="text-on-surface-variant mt-3 max-w-lg">
+              Bots e automações que desenvolvi para resolver problemas e otimizar processos.
+            </p>
+          </div>
+          <span class="text-on-surface-variant/20 text-5xl md:text-6xl font-black font-headline">01</span>
+        </div>
+
+        <!-- Bots Grid -->
+        <!--
+          ╔══════════════════════════════════════════════════════════════╗
+          ║  COMO ADICIONAR NOVOS BOTS:                                  ║
+          ║  1. Copie um bloco <article> existente                       ║
+          ║  2. Altere: título, descrição, tags, ícone, links            ║
+          ║  3. Ícones: https://fonts.google.com/icons                   ║
+          ╚══════════════════════════════════════════════════════════════╝
+        -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6" id="botsGrid">
+
+          <!-- REMATCH DISCORD BOT -->
+          <a href="bot-rematch-voice.html"
+            class="reveal stagger-1 project-card md:col-span-8 group relative overflow-hidden glass-card glow-border rounded-xl p-8 flex flex-col justify-between min-h-[350px] cursor-pointer block">
+            <div class="absolute top-8 right-8">
+              <span
+                class="material-symbols-outlined text-primary text-4xl opacity-60 group-hover:opacity-100 transition-opacity">
+                headset_mic
+              </span>
+            </div>
+
+            <div class="z-10">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-primary uppercase tracking-wider">
+                  Discord.js
+                </span>
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-secondary uppercase tracking-wider">
+                  Node.js
+                </span>
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-tertiary uppercase tracking-wider">
+                  SQLite
+                </span>
+              </div>
+
+              <h3 class="text-2xl font-bold font-headline mb-4">Rematch Voice Bot</h3>
+              <p class="text-on-surface-variant max-w-md mb-6">
+                Bot que cria automaticamente salas de voz temporárias para partidas do In-House.
+                Integrado via webhook com o sistema web.
+              </p>
+
+              <!-- Features List -->
+              <ul class="space-y-2 text-sm text-on-surface-variant mb-6">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                  Cria 2 canais de voz (Time A e Time B) automaticamente
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                  Permissões automáticas: só jogadores da partida entram
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                  Capitães recebem Priority Speaker
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                  Auto-delete quando partida finaliza ou canal fica vazio
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex items-center space-x-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <span
+                class="text-sm font-label uppercase tracking-widest flex items-center gap-2 text-on-surface-variant">
+                Integrado ao In-House <span class="material-symbols-outlined text-sm">link</span>
+              </span>
+            </div>
+
+            <div
+              class="absolute bottom-0 right-0 w-1/2 h-full -z-10 opacity-10 group-hover:opacity-20 transition-opacity duration-700 bg-gradient-to-tl from-primary to-transparent">
+            </div>
+          </a>
+
+          <!-- AI EMAIL FILTER BOT -->
+          <a href="n8n-email-bot.html"
+            class="reveal stagger-2 project-card md:col-span-4 glass-card glow-border rounded-xl p-8 flex flex-col justify-between group min-h-[350px] cursor-pointer block">
+            <div class="space-y-6 z-10">
+              <div
+                class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                <span class="material-symbols-outlined text-primary">mail</span>
+              </div>
+
+              <div class="flex flex-wrap gap-2 mb-2">
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-primary uppercase tracking-wider">
+                  n8n
+                </span>
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-secondary uppercase tracking-wider">
+                  IA/LLM
+                </span>
+              </div>
+
+              <h3 class="text-xl md:text-2xl font-bold font-headline leading-tight">FiltroBot n8n</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed">
+                Bot n8n que usa Inteligência Artificial para analisar, categorizar emails e disparar alertas
+                estruturados com relatórios no Discord.
+              </p>
+            </div>
+
+            <div
+              class="mt-8 flex items-center space-x-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <span
+                class="text-sm font-label uppercase tracking-widest flex items-center gap-2 text-on-surface-variant group-hover:text-primary transition-colors">
+                Ver Mais <span class="material-symbols-outlined text-sm">open_in_new</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- ARKHERON CUSTOM BOT -->
+          <a href="arkheron-custom-bot.html"
+            class="reveal stagger-3 project-card md:col-span-8 group relative overflow-hidden glass-card glow-border rounded-xl p-8 flex flex-col justify-between min-h-[350px] cursor-pointer block">
+            <div class="absolute top-8 right-8">
+              <span
+                class="material-symbols-outlined text-primary text-4xl opacity-60 group-hover:opacity-100 transition-opacity">
+                dns
+              </span>
+            </div>
+
+            <div class="z-10">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-primary uppercase tracking-wider">
+                  Discord.js
+                </span>
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-primary-light uppercase tracking-wider">
+                  Node.js
+                </span>
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-secondary uppercase tracking-wider">
+                  Interactions
+                </span>
+              </div>
+
+              <h3 class="text-2xl font-bold font-headline mb-4">Arkheron Custom Bot</h3>
+              <p class="text-on-surface-variant max-w-md mb-6">
+                Bot para criação e gerenciamento dinâmico e seguro de salas de Custom Game dentro do Discord.
+              </p>
+
+              <ul class="space-y-2 text-sm text-on-surface-variant mb-6">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                  Canais e Lobbies Privados com senhas exclusivas
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                  Painel UI para os líderes operarem usando botões interativos
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                  Auto-destruição para limpeza e organização de canais abandonados
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="flex items-center space-x-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <span
+                class="text-sm font-label uppercase tracking-widest flex items-center gap-2 text-on-surface-variant group-hover:text-primary transition-colors">
+                Ver Detalhes <span class="material-symbols-outlined text-sm">open_in_new</span>
+              </span>
+            </div>
+
+            <div
+              class="absolute bottom-0 right-0 w-1/2 h-full -z-10 opacity-10 group-hover:opacity-20 transition-opacity duration-700 bg-gradient-to-tl from-primary to-transparent">
+            </div>
+          </a>
+
+          <!-- BOT TEMPLATE (Para próximos bots) -->
+          <article
+            class="reveal stagger-4 project-card md:col-span-4 glass-card glow-border rounded-xl p-8 flex flex-col justify-between group min-h-[350px]">
+            <div class="space-y-6">
+              <div
+                class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
+                <span class="material-symbols-outlined text-secondary">add_circle</span>
+              </div>
+              <h3 class="text-xl md:text-2xl font-bold font-headline leading-tight">Próximo Bot</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed">
+                Espaço reservado para o próximo bot ou automação. Adicione Discord bots, integrações N8N ou scripts
+                automatizados.
+              </p>
+            </div>
+            <div class="mt-8">
+              <span
+                class="text-sm font-label uppercase tracking-widest flex items-center gap-2 text-on-surface-variant/50">
+                Em Breve <span class="material-symbols-outlined text-sm">schedule</span>
+              </span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 lg:py-32 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Header -->
+        <div class="reveal flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+          <div>
+            <p class="font-label text-secondary tracking-[0.3em] uppercase text-xs mb-3">Portfólio</p>
+            <h2 class="text-3xl md:text-4xl font-bold font-headline">Projetos & Soluções</h2>
+            <p class="text-on-surface-variant mt-3 max-w-lg">
+              Sistemas e soluções que desenvolvi. Cada projeto representa um aprendizado diferente.
+            </p>
+          </div>
+          <span class="text-on-surface-variant/20 text-5xl md:text-6xl font-black font-headline">02</span>
+        </div>
+
+        <!-- Projects Grid -->
+        <!--
+          ╔══════════════════════════════════════════════════════════════╗
+          ║  COMO ADICIONAR NOVOS PROJETOS:                              ║
+          ║  1. Copie um bloco <article> existente                       ║
+          ║  2. Altere: título, descrição, tags, ícone, links            ║
+          ║  3. Ícones: https://fonts.google.com/icons                   ║
+          ╚══════════════════════════════════════════════════════════════╝
+        -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6" id="projectsGrid">
+
+          <!-- PROJETO PRINCIPAL: In-House Rematch -->
+          <a href="projeto-inhouse.html"
+            class="reveal stagger-1 project-card md:col-span-8 group relative overflow-hidden glass-card glow-border rounded-xl p-8 flex flex-col justify-between min-h-[400px] cursor-pointer block">
+            <div class="absolute top-8 right-8">
+              <span
+                class="material-symbols-outlined text-primary text-4xl opacity-60 group-hover:opacity-100 transition-opacity">
+                sports_esports
+              </span>
+            </div>
+
+            <div class="z-10">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-primary uppercase tracking-wider">
+                  PHP
+                </span>
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-secondary uppercase tracking-wider">
+                  MySQL
+                </span>
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-tertiary uppercase tracking-wider">
+                  Discord API
+                </span>
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-on-surface-variant uppercase tracking-wider">
+                  OCR/IA
+                </span>
+              </div>
+
+              <h3 class="text-2xl md:text-3xl font-bold font-headline mb-4">In-House Rematch</h3>
+              <p class="text-on-surface-variant max-w-md mb-4">
+                Sistema completo de matchmaking competitivo para o jogo Rematch. Fila automatizada,
+                draft de capitães em tempo real, sistema de MMR com algoritmo Elo, e finalização
+                automática via OCR com Gemini Vision.
+              </p>
+
+              <!-- Stats -->
+              <div class="flex gap-6 mb-6">
+                <div>
+                  <p class="text-2xl font-bold text-white">1.487</p>
+                  <p class="text-[10px] font-label uppercase tracking-wider text-on-surface-variant">Partidas</p>
+                </div>
+                <div>
+                  <p class="text-2xl font-bold text-white">300+</p>
+                  <p class="text-[10px] font-label uppercase tracking-wider text-on-surface-variant">Usuários</p>
+                </div>
+                <div>
+                  <p class="text-2xl font-bold text-white">1.5</p>
+                  <p class="text-[10px] font-label uppercase tracking-wider text-on-surface-variant">Meses</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <span
+                class="text-sm font-label uppercase tracking-widest flex items-center gap-2 text-on-surface-variant group-hover:text-primary transition-colors">
+                Ver Detalhes <span class="material-symbols-outlined text-sm">open_in_new</span>
+              </span>
+            </div>
+
+            <div
+              class="absolute bottom-0 right-0 w-1/2 h-full -z-10 opacity-10 group-hover:opacity-20 transition-opacity duration-700 bg-gradient-to-tl from-primary to-transparent">
+            </div>
+          </a>
+
+          <!-- BOLSOCHEIO APP -->
+          <a href="bolsocheio-app.html"
+            class="reveal stagger-2 project-card justify-between md:col-span-4 group relative overflow-hidden glass-card glow-border rounded-xl p-8 flex flex-col min-h-[400px] cursor-pointer block">
+            <div class="absolute top-8 right-8">
+              <span
+                class="material-symbols-outlined text-secondary text-4xl opacity-60 group-hover:opacity-100 transition-opacity">
+                account_balance_wallet
+              </span>
+            </div>
+
+            <div class="z-10">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-primary uppercase tracking-wider">
+                  React
+                </span>
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-accent uppercase tracking-wider">
+                  WIP (60%)
+                </span>
+              </div>
+
+              <h3 class="text-2xl font-bold font-headline mb-4">RachaAI App</h3>
+              <p class="text-on-surface-variant mb-4 text-sm mt-auto">
+                App mobile para organizar o rateio de despesas entre amigos, garantindo divisões justas e claras.
+              </p>
+            </div>
+
+            <div
+              class="mt-auto flex items-center space-x-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <span
+                class="text-sm font-label uppercase tracking-widest flex items-center gap-2 text-on-surface-variant group-hover:text-primary transition-colors">
+                Ver Mais <span class="material-symbols-outlined text-sm">open_in_new</span>
+              </span>
+            </div>
+
+            <div
+              class="absolute bottom-0 right-0 w-1/2 h-full -z-10 opacity-10 group-hover:opacity-20 transition-opacity duration-700 bg-gradient-to-tl from-secondary to-transparent">
+            </div>
+          </a>
+
+          <!-- INFOCHECK -->
+          <a href="projeto-infocheck.html"
+            class="reveal stagger-3 project-card md:col-span-8 group relative overflow-hidden glass-card glow-border rounded-xl p-8 flex flex-col justify-between min-h-[400px] cursor-pointer block">
+            <div class="absolute top-8 right-8">
+              <span
+                class="material-symbols-outlined text-primary text-4xl opacity-60 group-hover:opacity-100 transition-opacity">
+                shield
+              </span>
+            </div>
+
+            <div class="z-10">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-accent uppercase tracking-wider">
+                  React
+                </span>
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-[#6DB33F] uppercase tracking-wider">
+                  Java Spring Boot
+                </span>
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-sm text-[10px] font-label text-secondary uppercase tracking-wider">
+                  MySQL
+                </span>
+              </div>
+
+              <h3 class="text-2xl md:text-3xl font-bold font-headline mb-4">InfoCheck - Central de Golpes</h3>
+              <p class="text-on-surface-variant max-w-md mb-4">
+                Plataforma Colaborativa Fullstack idealizada para o combate à fraudes. Permite aos usuários realizarem denúncias detalhadas, alertas em tempo real e verificação de contatos golpistas.
+              </p>
+
+              <!-- Stats -->
+              <div class="flex gap-6 mb-6">
+                <div>
+                  <p class="text-2xl font-bold text-white">MVC</p>
+                  <p class="text-[10px] font-label uppercase tracking-wider text-on-surface-variant">Arquitetura</p>
+                </div>
+                <div>
+                  <p class="text-2xl font-bold text-white">A3</p>
+                  <p class="text-[10px] font-label uppercase tracking-wider text-on-surface-variant">Acadêmico</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <span
+                class="text-sm font-label uppercase tracking-widest flex items-center gap-2 text-on-surface-variant group-hover:text-primary transition-colors">
+                Ver Detalhes <span class="material-symbols-outlined text-sm">open_in_new</span>
+              </span>
+            </div>
+
+            <div
+              class="absolute bottom-0 right-0 w-1/2 h-full -z-10 opacity-10 group-hover:opacity-20 transition-opacity duration-700 bg-gradient-to-tl from-primary to-transparent">
+            </div>
+          </a>
+
+          <!-- PROJETO SECUNDÁRIO (Template para próximos) -->
+          <article
+            class="reveal stagger-4 project-card md:col-span-4 glass-card glow-border rounded-xl p-8 flex flex-col justify-between group min-h-[400px]">
+            <div class="space-y-6">
+              <div
+                class="w-12 h-12 bg-tertiary/10 rounded-lg flex items-center justify-center group-hover:bg-tertiary/20 transition-colors">
+                <span class="material-symbols-outlined text-tertiary">add_circle</span>
+              </div>
+              <h3 class="text-xl md:text-2xl font-bold font-headline leading-tight">Próximo Projeto</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed">
+                Espaço reservado para o próximo projeto. Adicione sistemas, sites ou APIs que você desenvolver.
+              </p>
+            </div>
+            <div class="mt-8">
+              <span
+                class="text-sm font-label uppercase tracking-widest flex items-center gap-2 text-on-surface-variant/50">
+                Em Breve <span class="material-symbols-outlined text-sm">schedule</span>
+              </span>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Call to Action -->
+        <div class="reveal text-center mt-16">
+          <p class="text-on-surface-variant mb-6">
+            Mais projetos no meu GitHub
+          </p>
+          <a href="https://github.com/TheRibeiro" target="_blank"
+            class="inline-flex items-center gap-2 text-primary hover:text-white transition-colors font-label uppercase tracking-wider text-sm">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg>
+            Ver todos os repositórios
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trajectory Section -->
+    <section id="trajectory" class="py-24 lg:py-32 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+          <!-- Left: Header -->
+          <div class="reveal-left lg:col-span-1">
+            <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Jornada</p>
+            <h2 class="text-3xl md:text-4xl font-bold font-headline mb-6">Trajetória</h2>
+            <p class="text-on-surface-variant mb-8">
+              Minha evolução até aqui. Cada experiência adiciona uma nova perspectiva.
+            </p>
+            <div
+              class="inline-flex items-center space-x-2 px-4 py-2 bg-surface-container rounded-full border border-outline-variant/10">
+              <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+              <span class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant">Em evolução</span>
+            </div>
+          </div>
+
+          <!-- Right: Timeline -->
+          <div class="reveal-right lg:col-span-2 space-y-12">
+            <!-- Timeline Item 1 -->
+            <div class="timeline-line relative pl-8 border-l-2 border-outline-variant/20 pb-8">
+              <div
+                class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary border-4 border-surface-container-low">
+              </div>
+              <div class="space-y-3">
+                <span class="text-xs font-label uppercase tracking-[0.2em] text-primary">Faculdade</span>
+                <h4 class="text-xl font-bold font-headline">Ciência da Computação — 7º Semestre</h4>
+                <p class="text-on-surface-variant leading-relaxed">
+                  Último ano de graduação. Aprendendo conceitos técnicos e teoria de forma geral,
+                  construindo uma base sólida em computação.
+                </p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="timeline-line relative pl-8 border-l-2 border-outline-variant/20 pb-8">
+              <div
+                class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-secondary border-4 border-surface-container-low">
+              </div>
+              <div class="space-y-3">
+                <span class="text-xs font-label uppercase tracking-[0.2em] text-secondary">Background</span>
+                <h4 class="text-xl font-bold font-headline">Sistemas Financeiros</h4>
+                <p class="text-on-surface-variant leading-relaxed">
+                  Trabalhando com sistemas de Tesouraria e Contas a Pagar: homologação, testes QA,
+                  integrações via API, suporte geral e consultas SQL.
+                </p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="relative pl-8">
+              <div
+                class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-tertiary border-4 border-surface-container-low">
+              </div>
+              <div class="space-y-3">
+                <span class="text-xs font-label uppercase tracking-[0.2em] text-tertiary">Convergência</span>
+                <h4 class="text-xl font-bold font-headline">IA + Automação</h4>
+                <p class="text-on-surface-variant leading-relaxed">
+                  Aprendendo a utilizar LLMs e IAs para automatizar processos e criar soluções
+                  que resolvem problemas reais do dia a dia.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 lg:py-32 px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="reveal text-center mb-16">
+          <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Habilidades</p>
+          <h2 class="text-3xl md:text-4xl font-bold font-headline mb-4">Stack & Aprendizado</h2>
+          <div class="h-1 w-20 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <!-- IAs que uso -->
+          <div class="reveal-left space-y-8">
+            <h3
+              class="font-label uppercase tracking-[0.3em] text-xs text-on-surface-variant border-b border-outline-variant/10 pb-4">
+              IAs & Ferramentas
+            </h3>
+            <div class="grid grid-cols-2 gap-4">
+              <div
+                class="skill-card bg-surface-container p-6 rounded-lg border border-outline-variant/10 flex items-center space-x-4">
+                <span class="material-symbols-outlined text-primary">smart_toy</span>
+                <span class="font-label uppercase tracking-widest text-xs">Claude</span>
+              </div>
+              <div
+                class="skill-card bg-surface-container p-6 rounded-lg border border-outline-variant/10 flex items-center space-x-4">
+                <span class="material-symbols-outlined text-primary">auto_awesome</span>
+                <span class="font-label uppercase tracking-widest text-xs">Gemini</span>
+              </div>
+              <div
+                class="skill-card bg-surface-container p-6 rounded-lg border border-outline-variant/10 flex items-center space-x-4">
+                <span class="material-symbols-outlined text-primary">brush</span>
+                <span class="font-label uppercase tracking-widest text-xs">Stitch</span>
+              </div>
+              <div
+                class="skill-card bg-surface-container p-6 rounded-lg border border-outline-variant/10 flex items-center space-x-4">
+                <span class="material-symbols-outlined text-primary">search</span>
+                <span class="font-label uppercase tracking-widest text-xs">Perplexity</span>
+              </div>
+              <div
+                class="skill-card bg-surface-container p-6 rounded-lg border border-outline-variant/10 flex items-center space-x-4">
+                <span class="material-symbols-outlined text-primary">account_tree</span>
+                <span class="font-label uppercase tracking-widest text-xs">N8N</span>
+              </div>
+              <div
+                class="skill-card bg-surface-container p-6 rounded-lg border border-outline-variant/10 flex items-center space-x-4">
+                <span class="material-symbols-outlined text-primary">code</span>
+                <span class="font-label uppercase tracking-widest text-xs">Vibe Code</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trabalhando com -->
+          <div class="reveal-right space-y-8">
+            <h3
+              class="font-label uppercase tracking-[0.3em] text-xs text-on-surface-variant border-b border-outline-variant/10 pb-4">
+              Trabalhando com
+            </h3>
+            <div class="grid grid-cols-2 gap-4">
+              <div
+                class="skill-card bg-surface-container-low p-6 rounded-lg border border-primary/10 flex items-center space-x-4">
+                <span class="material-symbols-outlined text-secondary">api</span>
+                <span class="font-label uppercase tracking-widest text-xs">APIs</span>
+              </div>
+              <div
+                class="skill-card bg-surface-container-low p-6 rounded-lg border border-primary/10 flex items-center space-x-4">
+                <span class="material-symbols-outlined text-secondary">smart_toy</span>
+                <span class="font-label uppercase tracking-widest text-xs">Automação</span>
+              </div>
+              <div
+                class="skill-card bg-surface-container-low p-6 rounded-lg border border-primary/10 flex items-center space-x-4">
+                <span class="material-symbols-outlined text-secondary">widgets</span>
+                <span class="font-label uppercase tracking-widest text-xs">Low Code</span>
+              </div>
+              <div
+                class="skill-card bg-surface-container-low p-6 rounded-lg border border-primary/10 flex items-center space-x-4">
+                <span class="material-symbols-outlined text-secondary">link</span>
+                <span class="font-label uppercase tracking-widest text-xs">Integrações</span>
+              </div>
+              <div
+                class="skill-card bg-surface-container-low p-6 rounded-lg border border-primary/10 flex items-center space-x-4">
+                <span class="material-symbols-outlined text-secondary">database</span>
+                <span class="font-label uppercase tracking-widest text-xs">SQL</span>
+              </div>
+              <div
+                class="skill-card bg-surface-container-low p-6 rounded-lg border border-primary/10 flex items-center space-x-4">
+                <span class="material-symbols-outlined text-secondary">psychology</span>
+                <span class="font-label uppercase tracking-widest text-xs">LLMs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <p class="reveal text-center text-on-surface-variant/60 text-sm mt-12 max-w-lg mx-auto">
+          Esta lista está sempre mudando. Cada projeto é uma oportunidade de aprender algo novo.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 lg:py-32 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="reveal">
+          <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Contato</p>
+          <h2 class="text-3xl md:text-5xl font-bold font-headline mb-6">
+            Vamos <span class="gradient-text">conversar?</span>
+          </h2>
+          <p class="text-on-surface-variant text-lg mb-12 max-w-xl mx-auto">
+            Estou aberto a oportunidades de aprendizado, colaborações em projetos
+            ou simplesmente trocar ideias sobre tecnologia.
+          </p>
+        </div>
+
+        <div class="reveal stagger-1 flex flex-col sm:flex-row gap-6 justify-center items-center flex-wrap">
+          <a href="mailto:Ribeirooalmeida@hotmail.com"
+            class="btn-primary magnetic-btn bg-gradient-to-r from-primary to-primary-dim text-on-primary px-8 py-4 text-sm font-label uppercase tracking-widest rounded-sm inline-flex items-center gap-3 w-full sm:w-auto justify-center">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            Email
+          </a>
+          <a href="https://www.linkedin.com/in/leonardoribeiroo" target="_blank"
+            class="magnetic-btn bg-surface-container border border-outline-variant/20 text-white px-8 py-4 text-sm font-label uppercase tracking-widest rounded-sm hover:bg-surface-container-high hover:border-primary/30 transition-all duration-300 inline-flex items-center gap-3 w-full sm:w-auto justify-center">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com/TheRibeiro" target="_blank"
+            class="magnetic-btn bg-surface-container border border-outline-variant/20 text-white px-8 py-4 text-sm font-label uppercase tracking-widest rounded-sm hover:bg-surface-container-high hover:border-primary/30 transition-all duration-300 inline-flex items-center gap-3 w-full sm:w-auto justify-center">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant/10 py-8 bg-surface">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+          <div class="flex items-center space-x-2">
+            <span class="font-label font-bold text-white">LRA<span class="text-primary">.</span>DEV</span>
+            <span class="text-on-surface-variant/40">|</span>
+            <span class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant/60">
+              © 2026 Leonardo Ribeiro de Almeida
+            </span>
+          </div>
+          <div class="flex items-center space-x-6">
+            <a href="mailto:Ribeirooalmeida@hotmail.com"
+              class="text-on-surface-variant hover:text-primary transition-colors text-xs font-label uppercase tracking-wider">
+              Email
+            </a>
+            <a href="https://github.com/TheRibeiro" target="_blank"
+              class="text-on-surface-variant hover:text-primary transition-colors text-xs font-label uppercase tracking-wider">
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/leonardoribeiroo" target="_blank"
+              class="text-on-surface-variant hover:text-primary transition-colors text-xs font-label uppercase tracking-wider">
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    // ============================================
+    // SCROLL REVEAL ANIMATIONS
+    // ============================================
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+    const revealOnScroll = () => {
+      const windowHeight = window.innerHeight;
+      revealElements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const revealPoint = 150;
+
+        if (elementTop < windowHeight - revealPoint) {
+          element.classList.add('active');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // ============================================
+    // TYPING ANIMATION
+    // ============================================
+    const phrases = [
+      "Estudante de Ciência da Computação",
+      "Desenvolvedor em formação",
+      "Explorando IA e Automação",
+      "Construindo enquanto aprendo"
+    ];
+
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingElement = document.getElementById('typingText');
+
+    function typeEffect() {
+      const currentPhrase = phrases[phraseIndex];
+
+      if (isDeleting) {
+        typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let typeSpeed = isDeleting ? 30 : 80;
+
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        typeSpeed = 2000; // Pause at end
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        typeSpeed = 500; // Pause before new phrase
+      }
+
+      setTimeout(typeEffect, typeSpeed);
+    }
+
+    // Start typing effect after page load
+    window.addEventListener('load', () => {
+      setTimeout(typeEffect, 1000);
+    });
+
+    // ============================================
+    // PARALLAX EFFECT FOR ORBS
+    // ============================================
+    const orb1 = document.getElementById('orb1');
+    const orb2 = document.getElementById('orb2');
+    const orb3 = document.getElementById('orb3');
+
+    window.addEventListener('mousemove', (e) => {
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+
+      if (orb1) orb1.style.transform = `translate(${x * 50}px, ${y * 50}px)`;
+      if (orb2) orb2.style.transform = `translate(${x * -30}px, ${y * -30}px)`;
+      if (orb3) orb3.style.transform = `translate(${x * 20}px, ${y * -20}px)`;
+    });
+
+    // ============================================
+    // CURSOR GLOW EFFECT (Desktop only)
+    // ============================================
+    const cursorGlow = document.getElementById('cursorGlow');
+
+    if (window.innerWidth >= 1024 && cursorGlow) {
+      document.addEventListener('mousemove', (e) => {
+        cursorGlow.style.left = e.clientX + 'px';
+        cursorGlow.style.top = e.clientY + 'px';
+      });
+    }
+
+    // ============================================
+    // PROGRESS BAR
+    // ============================================
+    const progressBar = document.getElementById('progressBar');
+
+    window.addEventListener('scroll', () => {
+      const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (window.scrollY / windowHeight) * 100;
+      if (progressBar) progressBar.style.width = scrolled + '%';
+    });
+
+    // ============================================
+    // MOBILE MENU
+    // ============================================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+    mobileMenuBtn?.addEventListener('click', () => {
+      mobileMenu?.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    mobileMenuClose?.addEventListener('click', () => {
+      mobileMenu?.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    // Close menu on link click
+    mobileMenu?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ============================================
+    // MAGNETIC BUTTON EFFECT
+    // ============================================
+    const magneticBtns = document.querySelectorAll('.magnetic-btn');
+
+    magneticBtns.forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+
+        btn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0, 0)';
+      });
+    });
+
+    // ============================================
+    // SMOOTH SCROLL FOR ANCHOR LINKS
+    // ============================================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // ============================================
+    // NAVBAR BACKGROUND ON SCROLL
+    // ============================================
+    const nav = document.querySelector('nav');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        nav?.classList.add('shadow-lg');
+      } else {
+        nav?.classList.remove('shadow-lg');
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Rematch Voice Bot | Leonardo R.A.</title>
+  <meta name="description" content="Bot Discord que cria automaticamente salas de voz temporárias para partidas do sistema In-House Rematch">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#0a0a0f",
+            "surface-container": "#14141a",
+            "surface-container-low": "#101015",
+            "surface-container-high": "#1a1a24",
+            "surface-container-highest": "#222230",
+            "primary": "#5865F2",
+            "primary-light": "#7289DA",
+            "primary-dark": "#4752C4",
+            "secondary": "#57F287",
+            "accent": "#FEE75C",
+            "on-surface": "#ffffff",
+            "on-surface-variant": "#a1a1aa",
+          },
+          fontFamily: {
+            "headline": ["Inter", "sans-serif"],
+            "body": ["Inter", "sans-serif"],
+            "label": ["Space Grotesk", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    * { scroll-behavior: smooth; }
+    body {
+      background-color: #0a0a0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
+
+    /* Background Effects */
+    .hero-bg {
+      background-image:
+        radial-gradient(ellipse at 10% 20%, rgba(88, 101, 242, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(87, 242, 135, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0a0f 0%, #14141a 100%);
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: rgba(20, 20, 26, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Glow Effects */
+    .glow-discord {
+      box-shadow: 0 0 60px rgba(88, 101, 242, 0.3);
+    }
+
+    .glow-border {
+      position: relative;
+    }
+
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(88, 101, 242, 0.5), rgba(87, 242, 135, 0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.6;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(88, 101, 242, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(88, 101, 242, 0.6); }
+    }
+
+    .animate-fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Stagger Delays */
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+
+    /* Tech Badge */
+    .tech-badge {
+      background: rgba(88, 101, 242, 0.1);
+      border: 1px solid rgba(88, 101, 242, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .tech-badge:hover {
+      background: rgba(88, 101, 242, 0.2);
+      border-color: rgba(88, 101, 242, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* Feature Card */
+    .feature-card {
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(88, 101, 242, 0.4);
+    }
+
+    /* Code Block */
+    .code-block {
+      background: linear-gradient(135deg, #1a1a24 0%, #14141a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Discord Colors */
+    .discord-blurple { color: #5865F2; }
+    .discord-green { color: #57F287; }
+    .discord-yellow { color: #FEE75C; }
+    .discord-red { color: #ED4245; }
+  </style>
+</head>
+
+<body class="font-body">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-2 text-on-surface-variant hover:text-white transition-colors">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span class="font-label text-sm">Voltar ao Portfólio</span>
+      </a>
+      <a href="https://github.com/TheRibeiro" target="_blank" class="text-on-surface-variant hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center pt-20 pb-16 relative overflow-hidden">
+      <!-- Floating Orbs -->
+      <div class="absolute top-1/4 right-10 w-72 h-72 bg-primary/20 rounded-full blur-[100px] animate-float"></div>
+      <div class="absolute bottom-1/4 left-10 w-64 h-64 bg-secondary/10 rounded-full blur-[80px] animate-float" style="animation-delay: -3s;"></div>
+
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left: Content -->
+          <div>
+            <!-- Badge -->
+            <div class="animate-fade-in-up stagger-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 mb-6">
+              <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+              <span class="text-xs font-label uppercase tracking-widest text-primary-light">Discord Bot</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="animate-fade-in-up stagger-2 text-4xl md:text-5xl lg:text-6xl font-black font-headline tracking-tight mb-6">
+              <span class="text-white">Rematch</span><br>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Voice Bot</span>
+            </h1>
+
+            <!-- Description -->
+            <p class="animate-fade-in-up stagger-3 text-lg text-on-surface-variant leading-relaxed mb-8 max-w-lg">
+              Bot Discord que cria automaticamente salas de voz temporárias para partidas do sistema In-House.
+              Integração total via webhooks com o backend PHP.
+            </p>
+
+            <!-- Key Features Quick List -->
+            <div class="animate-fade-in-up stagger-4 space-y-3 mb-10">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-secondary">check_circle</span>
+                <span class="text-on-surface-variant">Criação automática de canais de voz</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-secondary">check_circle</span>
+                <span class="text-on-surface-variant">Permissões por jogador em tempo real</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-secondary">check_circle</span>
+                <span class="text-on-surface-variant">Limpeza automática de canais expirados</span>
+              </div>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="animate-fade-in-up stagger-5 flex flex-wrap gap-2">
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">Discord.js</span>
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">Node.js</span>
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">Express</span>
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">SQLite</span>
+              <span class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">Webhooks</span>
+            </div>
+          </div>
+
+          <!-- Right: Visual -->
+          <div class="animate-fade-in-up stagger-3 relative">
+            <div class="relative rounded-2xl overflow-hidden glow-border glow-discord p-8 bg-surface-container">
+              <!-- Discord-style visual -->
+              <div class="space-y-4">
+                <!-- Channel Header -->
+                <div class="flex items-center gap-3 pb-4 border-b border-white/10">
+                  <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+                  </svg>
+                  <span class="font-bold text-white">Partidas Ativas</span>
+                </div>
+
+                <!-- Voice Channels -->
+                <div class="space-y-2">
+                  <!-- Channel Team A -->
+                  <div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest transition-colors">
+                    <span class="material-symbols-outlined text-on-surface-variant">volume_up</span>
+                    <span class="text-sm text-on-surface-variant">Partida #1487 | Time A</span>
+                    <span class="ml-auto text-xs bg-secondary/20 text-secondary px-2 py-0.5 rounded">5</span>
+                  </div>
+
+                  <!-- Channel Team B -->
+                  <div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest transition-colors">
+                    <span class="material-symbols-outlined text-on-surface-variant">volume_up</span>
+                    <span class="text-sm text-on-surface-variant">Partida #1487 | Time B</span>
+                    <span class="ml-auto text-xs bg-secondary/20 text-secondary px-2 py-0.5 rounded">5</span>
+                  </div>
+
+                  <!-- Divider -->
+                  <div class="border-t border-white/5 my-4"></div>
+
+                  <!-- Log Messages -->
+                  <div class="space-y-2 font-mono text-xs">
+                    <div class="flex items-start gap-2">
+                      <span class="text-green-400">[INFO]</span>
+                      <span class="text-on-surface-variant">Canais criados para Match #1487</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="text-blue-400">[BOT]</span>
+                      <span class="text-on-surface-variant">Permissões configuradas: 10 jogadores</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                      <span class="text-yellow-400">[CAPTAIN]</span>
+                      <span class="text-on-surface-variant">Priority Speaker ativado</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-24 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Fluxo</p>
+          <h2 class="text-3xl md:text-4xl font-bold font-headline mb-4">Como Funciona</h2>
+          <p class="text-on-surface-variant max-w-2xl mx-auto">
+            Integração automática entre o sistema web e o Discord
+          </p>
+        </div>
+
+        <!-- Flow Cards -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Step 1 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4">
+              <span class="text-2xl font-black text-primary">1</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Draft Concluído</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Quando o draft termina no sistema web, o backend PHP envia um webhook para o bot.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4">
+              <span class="text-2xl font-black text-primary">2</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Canais Criados</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              O bot cria 2 canais de voz temporários: "Time A" e "Time B" na categoria configurada.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4">
+              <span class="text-2xl font-black text-primary">3</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Permissões</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Cada canal só permite entrada dos jogadores do respectivo time. Capitães ganham Priority Speaker.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4">
+              <span class="text-2xl font-black text-primary">4</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Limpeza Auto</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Canais são deletados quando a partida finaliza ou após timeout configurável.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Details Section -->
+    <section class="py-24 px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+          <!-- Left: Architecture -->
+          <div>
+            <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Arquitetura</p>
+            <h2 class="text-3xl font-bold font-headline mb-8">Stack Técnica</h2>
+
+            <div class="space-y-6">
+              <!-- Discord.js -->
+              <div class="glass-card rounded-xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.36-.698.772-1.362 1.225-1.993a.076.076 0 0 0-.041-.107 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.12-.098.246-.198.373-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+                  </svg>
+                  <h3 class="font-bold">Discord.js v14</h3>
+                </div>
+                <p class="text-sm text-on-surface-variant mb-4">
+                  Biblioteca oficial para interação com a API do Discord. Gerencia canais, permissões e eventos.
+                </p>
+                <div class="code-block rounded-lg p-4 font-mono text-xs overflow-x-auto">
+                  <span class="text-primary">const</span> { <span class="text-secondary">Client</span>, <span class="text-secondary">ChannelType</span> } = <span class="text-primary">require</span>(<span class="text-accent">'discord.js'</span>);
+                </div>
+              </div>
+
+              <!-- Express Webhook -->
+              <div class="glass-card rounded-xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="material-symbols-outlined text-primary">webhook</span>
+                  <h3 class="font-bold">Express Webhook Server</h3>
+                </div>
+                <p class="text-sm text-on-surface-variant">
+                  Servidor HTTP que recebe webhooks do backend PHP. Autenticação via Bearer token para segurança.
+                </p>
+              </div>
+
+              <!-- SQLite -->
+              <div class="glass-card rounded-xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="material-symbols-outlined text-primary">database</span>
+                  <h3 class="font-bold">SQLite (better-sqlite3)</h3>
+                </div>
+                <p class="text-sm text-on-surface-variant">
+                  Banco local para mapear match_id aos IDs dos canais criados. Permite cleanup e rastreamento.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Features -->
+          <div>
+            <p class="font-label text-secondary tracking-[0.3em] uppercase text-xs mb-3">Funcionalidades</p>
+            <h2 class="text-3xl font-bold font-headline mb-8">Features Principais</h2>
+
+            <div class="space-y-4">
+              <!-- Auto Create -->
+              <div class="glass-card rounded-xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-secondary text-xl">add_circle</span>
+                </div>
+                <div>
+                  <h4 class="font-bold mb-1">Criação Automática</h4>
+                  <p class="text-sm text-on-surface-variant">
+                    2 canais de voz criados instantaneamente quando o draft é concluído. Nomes padronizados com ID da partida.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Permissions -->
+              <div class="glass-card rounded-xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-secondary text-xl">lock</span>
+                </div>
+                <div>
+                  <h4 class="font-bold mb-1">Permissões Granulares</h4>
+                  <p class="text-sm text-on-surface-variant">
+                    Cada jogador só pode entrar no canal do seu time. Capitães recebem Priority Speaker automaticamente.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Auto Cleanup -->
+              <div class="glass-card rounded-xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-secondary text-xl">auto_delete</span>
+                </div>
+                <div>
+                  <h4 class="font-bold mb-1">Limpeza Automática</h4>
+                  <p class="text-sm text-on-surface-variant">
+                    Job de cleanup a cada 5 minutos remove canais expirados. Opção de auto-delete quando canal fica vazio.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Webhook Integration -->
+              <div class="glass-card rounded-xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-secondary text-xl">sync</span>
+                </div>
+                <div>
+                  <h4 class="font-bold mb-1">Integração via Webhook</h4>
+                  <p class="text-sm text-on-surface-variant">
+                    Endpoints REST para criar e deletar canais. Autenticação Bearer token. Respostas JSON estruturadas.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Logging -->
+              <div class="glass-card rounded-xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-secondary text-xl">terminal</span>
+                </div>
+                <div>
+                  <h4 class="font-bold mb-1">Logs Estruturados</h4>
+                  <p class="text-sm text-on-surface-variant">
+                    Sistema de logging com timestamps, níveis (INFO, WARN, ERROR) e rastreamento de ações.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API Endpoints Section -->
+    <section class="py-24 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">API</p>
+          <h2 class="text-3xl md:text-4xl font-bold font-headline mb-4">Endpoints</h2>
+          <p class="text-on-surface-variant">
+            Webhooks para integração com o backend
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          <!-- Endpoint 1 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded text-xs font-mono font-bold">POST</span>
+              <code class="text-sm font-mono text-on-surface-variant">/webhook/partida-criada</code>
+            </div>
+            <p class="text-sm text-on-surface-variant mb-4">Cria canais de voz para uma nova partida</p>
+            <div class="code-block rounded-lg p-4 font-mono text-xs overflow-x-auto">
+              <span class="text-on-surface-variant">// Request Body</span><br>
+              {<br>
+              &nbsp;&nbsp;<span class="text-accent">"match_id"</span>: <span class="text-secondary">123</span>,<br>
+              &nbsp;&nbsp;<span class="text-accent">"team_a"</span>: [{ <span class="text-accent">"discord_id"</span>: <span class="text-secondary">"123..."</span> }],<br>
+              &nbsp;&nbsp;<span class="text-accent">"team_b"</span>: [{ <span class="text-accent">"discord_id"</span>: <span class="text-secondary">"456..."</span> }],<br>
+              &nbsp;&nbsp;<span class="text-accent">"captain_a"</span>: { ... },<br>
+              &nbsp;&nbsp;<span class="text-accent">"captain_b"</span>: { ... }<br>
+              }
+            </div>
+          </div>
+
+          <!-- Endpoint 2 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="px-3 py-1 bg-red-500/20 text-red-400 rounded text-xs font-mono font-bold">POST</span>
+              <code class="text-sm font-mono text-on-surface-variant">/webhook/partida-finalizada</code>
+            </div>
+            <p class="text-sm text-on-surface-variant mb-4">Deleta os canais de voz de uma partida finalizada</p>
+            <div class="code-block rounded-lg p-4 font-mono text-xs overflow-x-auto">
+              <span class="text-on-surface-variant">// Request Body</span><br>
+              {<br>
+              &nbsp;&nbsp;<span class="text-accent">"match_id"</span>: <span class="text-secondary">123</span><br>
+              }
+            </div>
+          </div>
+
+          <!-- Endpoint 3 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded text-xs font-mono font-bold">GET</span>
+              <code class="text-sm font-mono text-on-surface-variant">/health</code>
+            </div>
+            <p class="text-sm text-on-surface-variant mb-4">Health check do bot</p>
+            <div class="code-block rounded-lg p-4 font-mono text-xs overflow-x-auto">
+              <span class="text-on-surface-variant">// Response</span><br>
+              { <span class="text-accent">"status"</span>: <span class="text-secondary">"ok"</span>, <span class="text-accent">"bot"</span>: <span class="text-secondary">"RematchBot#1234"</span> }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What I Learned Section -->
+    <section class="py-24 px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Reflexão</p>
+          <h2 class="text-3xl md:text-4xl font-bold font-headline mb-4">O que Aprendi</h2>
+        </div>
+
+        <div class="glass-card rounded-2xl p-8 md:p-12">
+          <div class="space-y-6 text-on-surface-variant leading-relaxed">
+            <p>
+              Este bot foi um desafio interessante de integração entre sistemas. A parte mais complexa foi
+              garantir que as permissões do Discord fossem configuradas corretamente para cada jogador.
+            </p>
+
+            <p>
+              <strong class="text-white">Sobre Discord.js:</strong> Aprendi muito sobre a API do Discord,
+              especialmente sobre gerenciamento de canais, permissões granulares e eventos de voice state.
+            </p>
+
+            <p>
+              <strong class="text-white">Sobre Webhooks:</strong> Implementar um servidor de webhooks seguro
+              com autenticação foi essencial. O fluxo assíncrono entre PHP e Node.js precisou de cuidado.
+            </p>
+
+            <p>
+              <strong class="text-white">Sobre Resiliência:</strong> O cleanup automático foi crucial. Canais
+              órfãos (de partidas que falharam ou timeout) precisavam ser removidos para não poluir o servidor.
+            </p>
+
+            <div class="mt-8 pt-8 border-t border-white/10">
+              <p class="text-sm italic text-on-surface-variant/80">
+                "Integrar sistemas diferentes (web + Discord) ensina muito sobre arquitetura distribuída
+                e a importância de ter fallbacks e logging adequados."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-4xl mx-auto text-center">
+        <h3 class="text-2xl font-bold mb-6">Quer ver mais?</h3>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="projeto-inhouse.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-label uppercase tracking-wider text-sm rounded-lg hover:bg-primary-light transition-colors">
+            <span class="material-symbols-outlined text-lg">sports_esports</span>
+            Ver Projeto In-House
+          </a>
+          <a href="index.html#bots" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/5 border border-white/10 text-white font-label uppercase tracking-wider text-sm rounded-lg hover:bg-white/10 transition-colors">
+            <span class="material-symbols-outlined text-lg">arrow_back</span>
+            Voltar aos Bots
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8 bg-surface">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8 text-center">
+        <p class="text-xs font-label text-on-surface-variant/60">
+          © 2024 Leonardo Ribeiro de Almeida
+        </p>
+      </div>
+    </footer>
+  </main>
+</body>
+
+</html>

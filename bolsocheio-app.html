@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>RachaAI App | Leonardo R.A.</title>
+  <meta name="description" content="Aplicativo para rachar despesas entre usuários">
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#0a0a0f",
+            "surface-container": "#14141a",
+            "surface-container-low": "#101015",
+            "surface-container-high": "#1a1a24",
+            "surface-container-highest": "#222230",
+            "primary": "#3b82f6",
+            "primary-light": "#60a5fa",
+            "primary-dark": "#2563eb",
+            "secondary": "#10b981",
+            "accent": "#f59e0b",
+            "on-surface": "#ffffff",
+            "on-surface-variant": "#a1a1aa",
+          },
+          fontFamily: {
+            "headline": ["Inter", "sans-serif"],
+            "body": ["Inter", "sans-serif"],
+            "label": ["Space Grotesk", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0a0a0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0a0a0f;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #3f3f46;
+      border-radius: 4px;
+    }
+
+    .hero-bg {
+      background-image:
+        radial-gradient(ellipse at 10% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0a0f 0%, #14141a 100%);
+    }
+
+    .glass-card {
+      background: rgba(20, 20, 26, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glow-blue {
+      box-shadow: 0 0 60px rgba(59, 130, 246, 0.3);
+    }
+
+    .glow-border {
+      position: relative;
+    }
+
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.5), rgba(16, 185, 129, 0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.6;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .animate-fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .stagger-1 {
+      animation-delay: 0.1s;
+    }
+
+    .stagger-2 {
+      animation-delay: 0.2s;
+    }
+
+    .stagger-3 {
+      animation-delay: 0.3s;
+    }
+
+    .stagger-4 {
+      animation-delay: 0.4s;
+    }
+
+    .stagger-5 {
+      animation-delay: 0.5s;
+    }
+
+    .tech-badge {
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .tech-badge:hover {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: rgba(59, 130, 246, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .feature-card {
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .stat-number {
+      background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+
+<body class="font-body">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-2 text-on-surface-variant hover:text-white transition-colors">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span class="font-label text-sm">Voltar ao Portfólio</span>
+      </a>
+      <a href="https://github.com/TheRibeiro" target="_blank"
+        class="text-on-surface-variant hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center pt-20 pb-16 relative overflow-hidden">
+      <!-- Floating Orbs -->
+      <div class="absolute top-1/4 right-10 w-72 h-72 bg-primary/20 rounded-full blur-[100px] animate-float"></div>
+      <div class="absolute bottom-1/4 left-10 w-64 h-64 bg-secondary/10 rounded-full blur-[80px] animate-float"
+        style="animation-delay: -3s;"></div>
+
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left: Content -->
+          <div>
+            <!-- Badge -->
+            <div
+              class="animate-fade-in-up stagger-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/30 mb-6">
+              <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+              <span class="text-xs font-label uppercase tracking-widest text-accent">Em Desenvolvimento: 60%</span>
+            </div>
+
+            <!-- Title -->
+            <h1
+              class="animate-fade-in-up stagger-2 text-4xl md:text-5xl lg:text-6xl font-black font-headline tracking-tight mb-6">
+              <span class="text-white">RachaAI</span><br>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">App</span>
+            </h1>
+
+            <!-- Description -->
+            <p class="animate-fade-in-up stagger-3 text-lg text-on-surface-variant leading-relaxed mb-8 max-w-lg">
+              Aplicativo projetado para simplificar e organizar o rateio de despesas entre amigos, familiares ou
+              colegas. Facilitando a divisão de contas de forma justa e transparente.
+            </p>
+
+            <!-- Stats Row -->
+            <div class="animate-fade-in-up stagger-4 grid grid-cols-3 gap-6 mb-10">
+              <div class="text-center">
+                <p class="text-3xl md:text-4xl font-black stat-number">60%</p>
+                <p class="text-xs font-label uppercase tracking-widest text-on-surface-variant mt-1">Concluído</p>
+              </div>
+              <div class="text-center">
+                <p class="text-3xl md:text-4xl font-black stat-number">Core</p>
+                <p class="text-xs font-label uppercase tracking-widest text-on-surface-variant mt-1">Features Focadas
+                </p>
+              </div>
+              <div class="text-center">
+                <p class="text-3xl md:text-4xl font-black stat-number">WIP</p>
+                <p class="text-xs font-label uppercase tracking-widest text-on-surface-variant mt-1">Status</p>
+              </div>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="animate-fade-in-up stagger-5 flex flex-wrap gap-2">
+              <span
+                class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">React</span>
+              <span
+                class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">TypeScript</span>
+              <span
+                class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">TailwindCSS</span>
+              <span
+                class="tech-badge px-3 py-1.5 rounded-lg text-xs font-label uppercase tracking-wider text-primary-light">Node.js</span>
+            </div>
+          </div>
+
+          <!-- Right: Hero Image/Visual -->
+          <div class="animate-fade-in-up stagger-3 relative">
+            <div
+              class="relative rounded-2xl overflow-hidden glow-border glow-blue p-10 bg-surface-container flex justify-center items-center aspect-square">
+              <div class="text-center space-y-4">
+                <span class="material-symbols-outlined text-7xl text-primary">account_balance_wallet</span>
+                <h3 class="text-2xl font-bold">RachaAI Workspace</h3>
+                <p class="text-on-surface-variant">Construindo interfaces e integrações financeiras...</p>
+                <div class="w-full bg-surface-container-highest rounded-full h-2 mt-4">
+                  <div class="bg-primary h-2 rounded-full" style="width: 60%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Details Section -->
+    <section class="py-24 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Roadmap</p>
+          <h2 class="text-3xl md:text-4xl font-bold font-headline mb-4">O que já temos e o que vem aí</h2>
+          <p class="text-on-surface-variant max-w-2xl mx-auto">
+            Acompanhe o desenvolvimento das principais funcionalidades do aplicativo
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Feature 1 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="flex justify-between items-start mb-4">
+              <div class="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-secondary">group_add</span>
+              </div>
+              <span class="text-xs bg-secondary/20 text-secondary px-2 py-1 rounded font-bold">Pronto</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Grupos de Despesas</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Criação de grupos personalizados para viagens, divisão de aluguel ou eventos com amigos.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border">
+            <div class="flex justify-between items-start mb-4">
+              <div class="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-secondary">receipt_long</span>
+              </div>
+              <span class="text-xs bg-secondary/20 text-secondary px-2 py-1 rounded font-bold">Pronto</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Registro de Contas</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Adição rápida de despesas com suporte a divisão igualitária ou valores específicos por pessoa.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="feature-card glass-card rounded-2xl p-6 glow-border opacity-70">
+            <div class="flex justify-between items-start mb-4">
+              <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-accent">query_stats</span>
+              </div>
+              <span class="text-xs bg-accent/20 text-accent px-2 py-1 rounded font-bold">Em Progresso</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Dashboard de Saldos</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Cálculo automático de quem deve a quem, minimizando o número de transferências necessárias.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Details Section -->
+    <section class="py-24 px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+          <div>
+            <p class="font-label text-primary tracking-[0.3em] uppercase text-xs mb-3">Base de Código</p>
+            <h2 class="text-3xl font-bold font-headline mb-8">Arquitetura Front-End</h2>
+            <div class="space-y-6">
+              <div class="glass-card rounded-xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="material-symbols-outlined text-primary">code</span>
+                  <h3 class="font-bold">React & TypeScript</h3>
+                </div>
+                <p class="text-sm text-on-surface-variant mb-4">
+                  Todo o frontend estruturado de maneira escalável utilizando componentes React com tipagem forte do
+                  TypeScript (ex: <code>App.tsx</code>).
+                </p>
+              </div>
+              <div class="glass-card rounded-xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="material-symbols-outlined text-primary">palette</span>
+                  <h3 class="font-bold">Interfaces Flexíveis</h3>
+                </div>
+                <p class="text-sm text-on-surface-variant">
+                  Estilização feita com TailwindCSS para garantir rápida iteração, consistência no design system e
+                  compatibilidade mobile-first.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="font-label text-accent tracking-[0.3em] uppercase text-xs mb-3">WIP</p>
+            <h2 class="text-3xl font-bold font-headline mb-8">Próximos Passos</h2>
+            <div class="space-y-4">
+              <div class="glass-card rounded-xl p-5 flex items-start gap-4">
+                <div
+                  class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-on-surface-variant text-xl">account_balance</span>
+                </div>
+                <div>
+                  <h4 class="font-bold mb-1">Integração com PIX</h4>
+                  <p class="text-sm text-on-surface-variant">
+                    Geração automática de QR Codes PIX para facilitar o pagamento rápido das dívidas entre os usuários.
+                  </p>
+                </div>
+              </div>
+              <div class="glass-card rounded-xl p-5 flex items-start gap-4">
+                <div
+                  class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-on-surface-variant text-xl">notifications_active</span>
+                </div>
+                <div>
+                  <h4 class="font-bold mb-1">Notificações</h4>
+                  <p class="text-sm text-on-surface-variant">
+                    Lembretes automáticos para contas pendentes e fechamentos de mês dos grupos criados.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 px-6 lg:px-8 bg-surface-container-low">
+      <div class="max-w-4xl mx-auto text-center">
+        <h3 class="text-2xl font-bold mb-6">Acompanhe o progresso</h3>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="index.html#projects"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-label uppercase tracking-wider text-sm rounded-lg hover:bg-primary-light transition-colors">
+            <span class="material-symbols-outlined text-lg">arrow_back</span>
+            Ver Outros Projetos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8 bg-surface">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8 text-center">
+        <p class="text-xs font-label text-on-surface-variant/60">
+          © 2024 Leonardo Ribeiro de Almeida
+        </p>
+      </div>
+    </footer>
+  </main>
+</body>
+
+</html>
